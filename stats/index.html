@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chu 접속 통계</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* layout: 하루 요약 띠 → 앱 4칸(7일 선) → 시간대 쌓은 막대 + 국가 → 7일 쌓은 막대 + 표 */
+:root{
+  --bg:#f2f3f6; --panel:#ffffff; --panel2:#f7f8fa; --ink:#1b1e27; --mute:#6b7183; --line:#e3e5ec;
+  --pop:#e2457f; --doku:#1f9e8a; --block:#d98a12; --unk:#8a8fa0; --up:#1f9e5a; --down:#d0453a;
+  --f-body:"IBM Plex Sans KR",system-ui,sans-serif; --f-num:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111319; --panel:#1a1d26; --panel2:#20242e; --ink:#eceef4; --mute:#8f95a7; --line:#2a2e3a;
+  --pop:#ff6b9f; --doku:#3cc7b0; --block:#f2a93b; --unk:#7d8294; --up:#47c983; --down:#ff6f63; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111319; --panel:#1a1d26; --panel2:#20242e; --ink:#eceef4; --mute:#8f95a7; --line:#2a2e3a;
+  --pop:#ff6b9f; --doku:#3cc7b0; --block:#f2a93b; --unk:#7d8294; --up:#47c983; --down:#ff6f63; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:14px}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+h1{font-size:20px;margin:0;font-weight:700}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--panel2);color:var(--mute);border:1px solid var(--line)}
+.days{display:flex;gap:4px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
+.days button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--mute);padding:6px 11px;border-radius:7px;cursor:pointer}
+.days button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--pop);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.panel h2{font-size:14px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.panel h2 small{font-weight:400;color:var(--mute);font-size:12px}
+/* 요약 띠 */
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.sum>div{padding:4px 18px;border-left:1px solid var(--line);display:grid;gap:4px}
+.sum>div:first-child{border-left:0;padding-left:0}
+.sum .lab{font-size:12px;color:var(--mute)}
+.sum .big{font-size:34px;font-weight:700;line-height:1}
+.delta{font-size:12px}
+.delta.up{color:var(--up)} .delta.down{color:var(--down)} .delta.same{color:var(--mute)}
+.muted{color:var(--mute);font-size:13px}
+@media (max-width:720px){.sum{grid-template-columns:repeat(2,1fr);row-gap:14px}.sum>div:nth-child(3){border-left:0;padding-left:0}}
+/* 앱 칸 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.card .name{display:flex;align-items:center;gap:8px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.card .main{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.card .main b{font-size:36px;line-height:1;font-weight:700}
+.card .main span{font-size:12px;color:var(--mute);display:block;margin-top:4px}
+.card dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:10px;border-top:1px dashed var(--line)}
+.card dt{font-size:11px;color:var(--mute)} .card dd{margin:2px 0 0;font-size:15px}
+.card dd.wait{font-family:var(--f-body);font-size:12px;color:var(--mute)}
+.side{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--mute)}
+.side i{font-style:normal;padding:2px 7px;border-radius:6px;background:var(--panel2)}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+@media (max-width:760px){.row2{grid-template-columns:1fr}}
+svg text{fill:var(--mute);font-family:var(--f-num);font-size:10px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
+.legend span{display:flex;align-items:center;gap:5px}
+.cty{display:grid;gap:10px}
+.cty .r{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:10px;font-size:13px}
+.cty .track{height:10px;border-radius:5px;background:var(--panel2);overflow:hidden}
+.cty .fill{height:100%;border-radius:5px;background:var(--c)}
+.cty .v{text-align:right;color:var(--mute)} .cty .v b{color:var(--ink)}
+.empty{color:var(--mute);font-size:13px;padding:18px 0;text-align:center}
+.tablebox{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:620px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+thead tr:first-child th{border-bottom:0;padding-bottom:0}
+th.app{text-align:center;color:var(--ink)} th.app i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:5px}
+td.g{border-left:1px solid var(--line)}
+td .z{color:var(--mute);opacity:.6}
+tr.sel td{background:var(--panel2)}
+.new{color:var(--up);font-size:12px}
+.keybar{display:flex;gap:6px;align-items:center}
+.keybar input{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:170px}
+.keybar button{font:inherit;font-size:13px;padding:6px 11px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.keybar .err{color:var(--down);font-size:12px}
+</style>
+
+</head><body><div class="wrap">
+  <header>
+    <div style="display:flex;gap:10px;align-items:center"><h1>Chu 접속 통계</h1><span class="tag" id="mode">키를 넣어 주세요</span></div>
+    <form class="keybar" id="keybar"><input id="key" type="password" placeholder="키 입력" autocomplete="current-password" aria-label="통계 키"><button>열기</button><span class="err" id="kerr"></span></form>
+    <div class="days" id="days"></div>
+  </header>
+
+  <section class="panel"><div class="sum" id="sum"></div></section>
+  <div class="cards" id="cards"></div>
+
+  <div class="row2">
+    <section class="panel"><h2><span>시간대별 접속</span><small>한국 시각 · 외부 접속자 · 앱 칸을 누르면 그 앱만 진하게</small></h2><div id="hourly"></div><div class="legend" id="lg1"></div></section>
+    <section class="panel"><h2><span id="cTitle">국가별 접속</span><small>외부 접속자</small></h2><div class="cty" id="cty"></div></section>
+  </div>
+
+  <section class="panel"><h2><span>최근 7일</span><small>외부 접속자 · 초록 = 신규</small></h2><div id="week"></div><div class="tablebox"><table id="tbl"></table></div></section>
+</div>
+
+<script>
+const APPS=[["chupop","츄팝","--pop"],["chudoku","츄도쿠","--doku"],["chublock","츄블럭","--block"],["unknown","미구분","--unk"]];
+const CN={KR:"한국",US:"미국",JP:"일본",DE:"독일",TW:"대만",CN:"중국",GB:"영국",FR:"프랑스",VN:"베트남",TH:"태국",ID:"인도네시아",PH:"필리핀",CA:"캐나다",AU:"호주",BR:"브라질",IN:"인도","??":"모름"};
+const H=a=>{const r=Array(24).fill(0);for(const[k,v]of Object.entries(a))r[k]=v;return r};
+// 예시: 11-27~11-30 되돌림 시험 결과(실제 배포 전 · 시험용 가짜 신호 제외)
+let DATA=[];
+let selDay,selApp=null;
+const $=id=>document.getElementById(id), V=v=>`var(${v})`;
+const EMPTY={users:0,new_users:0,peak_ccu:null,hourly:Array(24).fill(0),countries:null,op:0,kmong:0,review:0};
+const row=(d,a)=>DATA.find(r=>r.day===d&&r.app===a)||EMPTY;
+const kst=t=>t?new Date(t).toLocaleTimeString("ko-KR",{timeZone:"Asia/Seoul",hour:"2-digit",minute:"2-digit",hour12:false}):"";
+const md=d=>{const[,m,dd]=d.split("-");return `${+m}/${+dd}`};
+const wd=d=>"일월화수목금토"[new Date(d+"T00:00:00+09:00").getDay()];
+function delta(a,b){if(b==null)return "";const x=a-b;return x>0?`<span class="delta up">▲ ${x} 전날보다</span>`:x<0?`<span class="delta down">▼ ${-x} 전날보다</span>`:`<span class="delta same">전날과 같음</span>`}
+function tot(d,k){return APPS.reduce((s,[a])=>s+(row(d,a)[k]||0),0)}
+function spark(vals,c){const W=90,Hh=28,m=Math.max(1,...vals);const pts=vals.map((v,i)=>[i*(W/(vals.length-1||1)),Hh-3-(v/m)*(Hh-6)]);
+  return `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.join(",")).join(" ")}"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="3" fill="${c}"/></svg>`}
+function stacked(cols,labels,Hh){ // cols: [[{v,c,on}...]...]
+  const W=640,pl=28,pb=20,pt=8,n=cols.length,bw=(W-pl)/n,max=Math.max(1,...cols.map(c=>c.reduce((s,x)=>s+x.v,0)));
+  const step=max<=4?1:Math.ceil(max/4),ticks=[];for(let t=0;t<=max;t+=step)ticks.push(t);
+  const y=v=>Hh-pb-(v/max)*(Hh-pb-pt);
+  return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img">
+   ${ticks.map(t=>`<line x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" ${t?'stroke-dasharray="2 3"':''}/><text x="${pl-6}" y="${y(t)+3}" text-anchor="end">${t}</text>`).join("")}
+   ${cols.map((c,i)=>{let acc=0;const g=Math.min(6,bw*.18);return c.map(s=>{if(!s.v)return"";const y0=y(acc),y1=y(acc+s.v);acc+=s.v;
+      return `<rect x="${pl+i*bw+g}" y="${y1}" width="${bw-2*g}" height="${y0-y1}" fill="${s.c}" opacity="${s.on?1:.28}"><title>${labels[i].t} ${s.n} ${s.v}명</title></rect>`}).join("")
+      +(labels[i].s?`<text x="${pl+i*bw+bw/2}" y="${Hh-5}" text-anchor="middle">${labels[i].s}</text>`:"")}).join("")}
+  </svg>`}
+function render(){
+  const days=[...new Set(DATA.map(r=>r.day))].sort().reverse().slice(0,7);
+  if(!selDay)selDay=days[0];
+  const prev=days[days.indexOf(selDay)+1];
+  $("days").innerHTML=days.map(d=>`<button aria-pressed="${d===selDay}" data-d="${d}">${md(d)} <small>${wd(d)}</small></button>`).join("");
+  // 요약
+  const pk=APPS.map(([a])=>row(selDay,a)).filter(r=>r.peak_ccu!=null);
+  const peak=pk.length?pk.reduce((s,r)=>s+r.peak_ccu,0):null;
+  $("sum").innerHTML=`
+   <div><span class="lab">외부 접속자 (세 앱 합)</span><b class="big num">${tot(selDay,"users")}</b>${delta(tot(selDay,"users"),prev&&tot(prev,"users"))}</div>
+   <div><span class="lab">신규</span><b class="big num">${tot(selDay,"new_users")}</b>${delta(tot(selDay,"new_users"),prev&&tot(prev,"new_users"))}</div>
+   <div><span class="lab">최고 동접</span>${peak!=null?`<b class="big num">${peak}</b>`:`<b class="big num" style="color:var(--mute)">–</b><span class="muted">앱 신호 붙으면 나옴</span>`}</div>
+   <div><span class="lab">따로 센 사람</span><span class="num" style="font-size:15px;line-height:1.7">운영자 폰 ${tot(selDay,"op")} · 개발 시험 ${tot(selDay,"dev")}<br>크몽 ${tot(selDay,"kmong")} · 심사 ${tot(selDay,"review")}</span></div>`;
+  // 앱 칸
+  $("cards").innerHTML=APPS.map(([k,n,c])=>{const r=row(selDay,k),wk=[...days].reverse().map(d=>row(d,k).users);
+    return `<button class="card" style="--c:${V(c)}" aria-pressed="${k===selApp}" data-a="${k}">
+      <div class="top"><span class="name"><span class="dot"></span>${n}</span>${spark(wk,V(c))}</div>
+      <div class="main"><div><b class="num">${r.users}</b><span>외부 접속자</span></div>${delta(r.users,prev&&row(prev,k).users)}</div>
+      <dl><div><dt>신규</dt><dd class="num">${r.new_users}</dd></div>
+        <div><dt>최고 동접</dt>${r.peak_ccu!=null?`<dd class="num">${r.peak_ccu} <small class="muted">${kst(r.peak_ccu_at)}</small></dd>`:`<dd class="wait">앱 신호 전</dd>`}</div>
+        <div><dt>동접률</dt>${r.ccu_rate!=null?`<dd class="num">${Math.round(r.ccu_rate*100)}%</dd>`:`<dd class="wait">–</dd>`}</div></dl>
+      <div class="side"><i>운영자 폰 ${r.op}</i><i>개발 시험 ${r.dev||0}</i><i>크몽 ${r.kmong}</i><i>심사 ${r.review}</i></div></button>`}).join("");
+  // 시간대
+  const hcols=Array.from({length:24},(_,h)=>APPS.map(([a,n,c])=>({v:row(selDay,a).hourly[h],c:V(c),n,on:!selApp||selApp===a})));
+  $("hourly").innerHTML=stacked(hcols,Array.from({length:24},(_,h)=>({t:`${h}시`,s:h%3===0?`${h}시`:""})),190);
+  $("lg1").innerHTML=APPS.map(([,n,c])=>`<span><i class="dot" style="--c:${V(c)}"></i>${n}</span>`).join("");
+  // 국가
+  const src=selApp?[selApp]:APPS.map(a=>a[0]), agg={};
+  src.forEach(a=>(row(selDay,a).countries||"").split(" · ").filter(Boolean).forEach(s=>{const[c,v]=s.split(" ");agg[c]=(agg[c]||0)+ +v}));
+  const cs=Object.entries(agg).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),all=cs.reduce((s,x)=>s+x[1],0);
+  const cc=selApp?APPS.find(a=>a[0]===selApp)[2]:"--ink";
+  $("cTitle").textContent=`국가별 접속 · ${selApp?APPS.find(a=>a[0]===selApp)[1]:"전체"}`;
+  $("cty").innerHTML=cs.length?cs.map(([c,v])=>`<div class="r" style="--c:${V(cc)}"><span>${CN[c]||c}</span><div class="track"><div class="fill" style="width:${v/all*100}%"></div></div><span class="v num"><b>${v}</b> · ${Math.round(v/all*100)}%</span></div>`).join(""):`<div class="empty">이날 외부 접속 없음</div>`;
+  // 7일
+  const wd7=[...days].reverse();
+  $("week").innerHTML=stacked(wd7.map(d=>APPS.map(([a,n,c])=>({v:row(d,a).users,c:V(c),n,on:!selApp||selApp===a}))),wd7.map(d=>({t:md(d),s:md(d)})),150);
+  $("tbl").innerHTML=`<thead><tr><th></th>${APPS.map(([,n,c])=>`<th class="app" colspan="2" style="--c:${V(c)}"><i></i>${n}</th>`).join("")}<th></th></tr>
+   <tr><th>날짜</th>${APPS.map(()=>`<th>접속</th><th>신규</th>`).join("")}<th>합계</th></tr></thead><tbody>`+
+   days.map(d=>`<tr class="${d===selDay?"sel":""}"><td class="num">${md(d)} <small class="muted">${wd(d)}</small></td>${APPS.map(([a])=>{const x=row(d,a);
+     return `<td class="num g">${x.users||'<span class="z">0</span>'}</td><td class="num">${x.new_users?`<span class="new">+${x.new_users}</span>`:'<span class="z">0</span>'}</td>`}).join("")}
+     <td class="num g"><b>${tot(d,"users")}</b></td></tr>`).join("")+`</tbody>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.d){selDay=b.dataset.d;render()} if(b.dataset.a){selApp=selApp===b.dataset.a?null:b.dataset.a;render()}});
+const SB="https://ozphlksrmgzumtvqpdpp.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im96cGhsa3NybWd6dW10dnFwZHBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzOTczNjksImV4cCI6MjEwOTk3MzM2OX0.pFBr51_UMirXHDd5tS3qL2wNohyBtmn1DF_9oYInIHU";
+const store={get(){try{return localStorage.getItem("chu_stat_key")}catch{return null}},set(v){try{v?localStorage.setItem("chu_stat_key",v):localStorage.removeItem("chu_stat_key")}catch{}}};
+async function load(k){
+  if(!k)return;
+  try{
+    const r=await fetch(SB+"/rest/v1/rpc/stat_dashboard",{method:"POST",headers:{apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:k,p_days:14})});
+    const j=await r.json();
+    if(!j||!j.ok){store.set(null);$("kerr").textContent="키가 맞지 않습니다";$("keybar").hidden=false;return}
+    store.set(k);DATA=j.rows;selDay=null;$("keybar").hidden=true;
+    $("mode").textContent="실데이터 · "+(j.updated_at?new Date(j.updated_at).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" 갱신":"아직 집계 전");
+    render();
+  }catch(e){$("kerr").textContent="서버에 연결하지 못했습니다";}
+}
+$("keybar").addEventListener("submit",e=>{e.preventDefault();$("kerr").textContent="";load($("key").value.trim())});
+render();load(store.get());
+setInterval(()=>load(store.get()),5*60*1000);
+</script>
+
+</body></html>
