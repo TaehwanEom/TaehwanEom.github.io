@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
+[hidden]{display:none!important}
 /* layout: 하루 요약 띠 → 앱 4칸(7일 선) → 시간대 쌓은 막대 + 국가 → 7일 쌓은 막대 + 표 */
 :root{
   --bg:#f2f3f6; --panel:#ffffff; --panel2:#f7f8fa; --ink:#1b1e27; --mute:#6b7183; --line:#e3e5ec;
@@ -121,7 +122,7 @@ const md=d=>{const[,m,dd]=d.split("-");return `${+m}/${+dd}`};
 const wd=d=>"일월화수목금토"[new Date(d+"T00:00:00+09:00").getDay()];
 function delta(a,b){if(b==null)return "";const x=a-b;return x>0?`<span class="delta up">▲ ${x} 전날보다</span>`:x<0?`<span class="delta down">▼ ${-x} 전날보다</span>`:`<span class="delta same">전날과 같음</span>`}
 function tot(d,k){return APPS.reduce((s,[a])=>s+(row(d,a)[k]||0),0)}
-function spark(vals,c){const W=90,Hh=28,m=Math.max(1,...vals);const pts=vals.map((v,i)=>[i*(W/(vals.length-1||1)),Hh-3-(v/m)*(Hh-6)]);
+function spark(vals,c){if(vals.length<2)return"";const W=90,Hh=28,m=Math.max(1,...vals);const pts=vals.map((v,i)=>[i*(W/(vals.length-1||1)),Hh-3-(v/m)*(Hh-6)]);
   return `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.join(",")).join(" ")}"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="3" fill="${c}"/></svg>`}
 function stacked(cols,labels,Hh){ // cols: [[{v,c,on}...]...]
   const W=640,pl=28,pb=20,pt=8,n=cols.length,bw=(W-pl)/n,max=Math.max(1,...cols.map(c=>c.reduce((s,x)=>s+x.v,0)));
