@@ -108,5 +108,6 @@
 <script>
 (()=>{const s=document.querySelector(".slides"),d=[...document.querySelectorAll(".dots i")];if(!s)return;let t;const at=()=>Math.round(s.scrollLeft/s.clientWidth);s.addEventListener("scroll",()=>{const k=at();d.forEach((x,i)=>x.classList.toggle("on",i===k));});const go=()=>{t=setInterval(()=>{const n=(at()+1)%d.length;s.scrollTo({left:n*s.clientWidth,behavior:"smooth"});},3000);};["pointerdown","touchstart"].forEach(e=>s.addEventListener(e,()=>{clearInterval(t);go();},{passive:true}));go();})();
 </script>
+<script src="/assets/hit.js" defer></script>
 </body>
 </html>
