@@ -190,6 +190,7 @@ async function load(k){
     render();
   }catch(e){$("kerr").textContent="서버에 연결하지 못했습니다";}
 }
+try{const m=location.hash.match(/k=([0-9a-f]{16,64})/);if(m){store.set(m[1]);history.replaceState(null,"",location.pathname)}}catch{}
 $("keybar").addEventListener("submit",e=>{e.preventDefault();$("kerr").textContent="";load($("key").value.trim())});
 render();load(store.get());
 setInterval(()=>load(store.get()),5*60*1000);

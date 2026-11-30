@@ -158,6 +158,7 @@ async function load(k){if(!k)return;
     $("mode").textContent="실데이터 · "+(j.updated_at?new Date(j.updated_at).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" 갱신":"아직 집계 전");
     render();
   }catch(e){$("kerr").textContent="서버에 연결하지 못했습니다"}}
+try{const m=location.hash.match(/k=([0-9a-f]{16,64})/);if(m){store.set(m[1]);history.replaceState(null,"",location.pathname)}}catch{}
 $("keybar").addEventListener("submit",e=>{e.preventDefault();$("kerr").textContent="";load($("key").value.trim())});
 render();load(store.get());setInterval(()=>load(store.get()),5*60*1000);
 </script>
