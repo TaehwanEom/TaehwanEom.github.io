@@ -112,7 +112,7 @@ const APPS=[["chupop","츄팝","--pop"],["chudoku","츄도쿠","--doku"],["chubl
 const CN={KR:"한국",US:"미국",JP:"일본",DE:"독일",TW:"대만",CN:"중국",GB:"영국",FR:"프랑스",VN:"베트남",TH:"태국",ID:"인도네시아",PH:"필리핀",CA:"캐나다",AU:"호주",BR:"브라질",IN:"인도","??":"모름"};
 const H=a=>{const r=Array(24).fill(0);for(const[k,v]of Object.entries(a))r[k]=v;return r};
 // 예시: 11-27~11-30 되돌림 시험 결과(실제 배포 전 · 시험용 가짜 신호 제외)
-let DL=[]; // 애플 다운로드(stat_dashboard downloads)
+let DL=[],OPD={}; // 애플 다운로드(stat_dashboard downloads)
 let DATA=[];
 let selDay,selApp=null;
 const $=id=>document.getElementById(id), V=v=>`var(${v})`;
@@ -150,7 +150,7 @@ function render(){
    <div><span class="lab">외부 접속자 (세 앱 합)</span><b class="big num">${tot(selDay,"users")}</b>${delta(tot(selDay,"users"),prev&&tot(prev,"users"))}</div>
    <div><span class="lab">신규</span><b class="big num">${tot(selDay,"new_users")}</b>${delta(tot(selDay,"new_users"),prev&&tot(prev,"new_users"))}</div>
    <div><span class="lab">최고 동접</span>${peak!=null?`<b class="big num">${peak}</b>`:`<b class="big num" style="color:var(--mute)">–</b><span class="muted">앱 신호 붙으면 나옴</span>`}</div>
-   <div><span class="lab">따로 센 사람</span><span class="num" style="font-size:15px;line-height:1.7">운영자 기기 ${tot(selDay,"op")} · 개발 시험 ${tot(selDay,"dev")}<br>크몽 ${tot(selDay,"kmong")} · 심사 ${tot(selDay,"review")}</span></div>`;
+   <div><span class="lab">따로 센 사람</span><span class="num" style="font-size:15px;line-height:1.7">운영자 기기 ${OPD[selDay]??tot(selDay,"op")}대 · 개발 시험 ${tot(selDay,"dev")}<br>크몽 ${tot(selDay,"kmong")} · 심사 ${tot(selDay,"review")}</span></div>`;
   // 앱 칸
   $("cards").innerHTML=APPS.map(([k,n,c])=>{const r=row(selDay,k),wk=[...days].reverse().map(d=>row(d,k).users);
     return `<button class="card" style="--c:${V(c)}" aria-pressed="${k===selApp}" data-a="${k}">
@@ -197,7 +197,7 @@ async function load(k){
     const r=await fetch(SB+"/rest/v1/rpc/stat_dashboard",{method:"POST",headers:{apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:k,p_days:14})});
     const j=await r.json();
     if(!j||!j.ok){store.set(null);$("kerr").textContent="키가 맞지 않습니다";$("keybar").hidden=false;return}
-    store.set(k);DATA=j.rows;DL=j.downloads||[];selDay=null;$("keybar").hidden=true;
+    store.set(k);DATA=j.rows;DL=j.downloads||[];OPD=j.op_devices||{};selDay=null;$("keybar").hidden=true;
     $("mode").textContent="실데이터 · "+(j.updated_at?new Date(j.updated_at).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" 갱신":"아직 집계 전");
     render();
   }catch(e){$("kerr").textContent="서버에 연결하지 못했습니다";}
