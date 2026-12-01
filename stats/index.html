@@ -150,7 +150,7 @@ function render(){
    <div><span class="lab">외부 접속자 (세 앱 합)</span><b class="big num">${tot(selDay,"users")}</b>${delta(tot(selDay,"users"),prev&&tot(prev,"users"))}</div>
    <div><span class="lab">신규</span><b class="big num">${tot(selDay,"new_users")}</b>${delta(tot(selDay,"new_users"),prev&&tot(prev,"new_users"))}</div>
    <div><span class="lab">최고 동접</span>${peak!=null?`<b class="big num">${peak}</b>`:`<b class="big num" style="color:var(--mute)">–</b><span class="muted">앱 신호 붙으면 나옴</span>`}</div>
-   <div><span class="lab">따로 센 사람</span><span class="num" style="font-size:15px;line-height:1.7">운영자 폰 ${tot(selDay,"op")} · 개발 시험 ${tot(selDay,"dev")}<br>크몽 ${tot(selDay,"kmong")} · 심사 ${tot(selDay,"review")}</span></div>`;
+   <div><span class="lab">따로 센 사람</span><span class="num" style="font-size:15px;line-height:1.7">운영자 기기 ${tot(selDay,"op")} · 개발 시험 ${tot(selDay,"dev")}<br>크몽 ${tot(selDay,"kmong")} · 심사 ${tot(selDay,"review")}</span></div>`;
   // 앱 칸
   $("cards").innerHTML=APPS.map(([k,n,c])=>{const r=row(selDay,k),wk=[...days].reverse().map(d=>row(d,k).users);
     return `<button class="card" style="--c:${V(c)}" aria-pressed="${k===selApp}" data-a="${k}">
@@ -166,7 +166,7 @@ function render(){
         ${k==="chupop"?`<div><dt>끝난 판</dt>${DD(r.rounds?r.rounds:null)}</div>
         <div><dt>판당 평균</dt>${DD(r.rounds?fs(r.round_avg_sec):null)}</div>
         <div><dt>판당 중간값</dt>${DD(r.rounds?fs(r.round_med_sec):null)}</div>`:""}</dl>
-      <div class="side"><i>운영자 폰 ${r.op}</i><i>개발 시험 ${r.dev||0}</i><i>크몽 ${r.kmong}</i><i>심사 ${r.review}</i></div></button>`}).join("");
+      <div class="side"><i>운영자 기기 ${r.op}</i><i>개발 시험 ${r.dev||0}</i><i>크몽 ${r.kmong}</i><i>심사 ${r.review}</i></div></button>`}).join("");
   // 시간대
   const hcols=Array.from({length:24},(_,h)=>APPS.map(([a,n,c])=>({v:row(selDay,a).hourly[h],c:V(c),n,on:!selApp||selApp===a})));
   $("hourly").innerHTML=stacked(hcols,Array.from({length:24},(_,h)=>({t:`${h}시`,s:h%3===0?`${h}시`:""})),190);
