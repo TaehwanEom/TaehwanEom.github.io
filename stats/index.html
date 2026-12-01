@@ -112,6 +112,7 @@ const APPS=[["chupop","츄팝","--pop"],["chudoku","츄도쿠","--doku"],["chubl
 const CN={KR:"한국",US:"미국",JP:"일본",DE:"독일",TW:"대만",CN:"중국",GB:"영국",FR:"프랑스",VN:"베트남",TH:"태국",ID:"인도네시아",PH:"필리핀",CA:"캐나다",AU:"호주",BR:"브라질",IN:"인도","??":"모름"};
 const H=a=>{const r=Array(24).fill(0);for(const[k,v]of Object.entries(a))r[k]=v;return r};
 // 예시: 11-27~11-30 되돌림 시험 결과(실제 배포 전 · 시험용 가짜 신호 제외)
+let DL=[]; // 애플 다운로드(stat_dashboard downloads)
 let DATA=[];
 let selDay,selApp=null;
 const $=id=>document.getElementById(id), V=v=>`var(${v})`;
@@ -121,6 +122,9 @@ const kst=t=>t?new Date(t).toLocaleTimeString("ko-KR",{timeZone:"Asia/Seoul",hou
 const md=d=>{const[,m,dd]=d.split("-");return `${+m}/${+dd}`};
 const wd=d=>"일월화수목금토"[new Date(d+"T00:00:00+09:00").getDay()];
 function delta(a,b){if(b==null)return "";const x=a-b;return x>0?`<span class="delta up">▲ ${x} 전날보다</span>`:x<0?`<span class="delta down">▼ ${-x} 전날보다</span>`:`<span class="delta same">전날과 같음</span>`}
+function fm(m){if(m==null)return null;m=Math.round(m);return m<60?`${m}분`:`${Math.floor(m/60)}시간 ${m%60}분`}
+function fs(x){return x==null?null:x<60?`${x}초`:`${Math.floor(x/60)}분 ${x%60}초`}
+const DD=(v,w="–")=>v!=null?`<dd class="num">${v}</dd>`:`<dd class="wait">${w}</dd>`;
 function tot(d,k){return APPS.reduce((s,[a])=>s+(row(d,a)[k]||0),0)}
 function spark(vals,c){if(vals.length<2)return"";const W=90,Hh=28,m=Math.max(1,...vals);const pts=vals.map((v,i)=>[i*(W/(vals.length-1||1)),Hh-3-(v/m)*(Hh-6)]);
   return `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.join(",")).join(" ")}"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="3" fill="${c}"/></svg>`}
@@ -153,8 +157,15 @@ function render(){
       <div class="top"><span class="name"><span class="dot"></span>${n}</span>${spark(wk,V(c))}</div>
       <div class="main"><div><b class="num">${r.users}</b><span>외부 접속자</span></div>${delta(r.users,prev&&row(prev,k).users)}</div>
       <dl><div><dt>신규</dt><dd class="num">${r.new_users}</dd></div>
+        ${k==="unknown"?"":(x=>`<div><dt>다운로드 iOS</dt>${DD(x?x.units:null,"보고서 전")}</div><div><dt>다시 받기</dt>${DD(x?x.redownloads:null)}</div>`)(DL.find(z=>z.day===selDay&&z.app===k&&z.store==="ios"))}
         <div><dt>최고 동접</dt>${r.peak_ccu!=null?`<dd class="num">${r.peak_ccu} <small class="muted">${kst(r.peak_ccu_at)}</small></dd>`:`<dd class="wait">앱 신호 전</dd>`}</div>
-        <div><dt>동접률</dt>${r.ccu_rate!=null?`<dd class="num">${Math.round(r.ccu_rate*100)}%</dd>`:`<dd class="wait">–</dd>`}</div></dl>
+        <div><dt>동접률</dt>${r.ccu_rate!=null?`<dd class="num">${Math.round(r.ccu_rate*100)}%</dd>`:`<dd class="wait">–</dd>`}</div>
+        ${k==="unknown"?"":`<div><dt>총 플레이</dt>${DD(r.play_users?fm(r.play_min):null,"앱 신호 전")}</div>
+        <div><dt>1인 평균</dt>${DD(r.play_users?fm(r.play_min/r.play_users):null)}</div>
+        <div><dt>세션 평균</dt>${DD(r.sessions?fm(r.play_min/r.sessions):null)}</div>`}
+        ${k==="chupop"?`<div><dt>끝난 판</dt>${DD(r.rounds?r.rounds:null)}</div>
+        <div><dt>판당 평균</dt>${DD(r.rounds?fs(r.round_avg_sec):null)}</div>
+        <div><dt>판당 중간값</dt>${DD(r.rounds?fs(r.round_med_sec):null)}</div>`:""}</dl>
       <div class="side"><i>운영자 폰 ${r.op}</i><i>개발 시험 ${r.dev||0}</i><i>크몽 ${r.kmong}</i><i>심사 ${r.review}</i></div></button>`}).join("");
   // 시간대
   const hcols=Array.from({length:24},(_,h)=>APPS.map(([a,n,c])=>({v:row(selDay,a).hourly[h],c:V(c),n,on:!selApp||selApp===a})));
@@ -170,10 +181,10 @@ function render(){
   // 7일
   const wd7=[...days].reverse();
   $("week").innerHTML=stacked(wd7.map(d=>APPS.map(([a,n,c])=>({v:row(d,a).users,c:V(c),n,on:!selApp||selApp===a}))),wd7.map(d=>({t:md(d),s:md(d)})),150);
-  $("tbl").innerHTML=`<thead><tr><th></th>${APPS.map(([,n,c])=>`<th class="app" colspan="2" style="--c:${V(c)}"><i></i>${n}</th>`).join("")}<th></th></tr>
-   <tr><th>날짜</th>${APPS.map(()=>`<th>접속</th><th>신규</th>`).join("")}<th>합계</th></tr></thead><tbody>`+
+  $("tbl").innerHTML=`<thead><tr><th></th>${APPS.map(([,n,c])=>`<th class="app" colspan="3" style="--c:${V(c)}"><i></i>${n}</th>`).join("")}<th></th></tr>
+   <tr><th>날짜</th>${APPS.map(()=>`<th>접속</th><th>신규</th><th>1인 평균</th>`).join("")}<th>합계</th></tr></thead><tbody>`+
    days.map(d=>`<tr class="${d===selDay?"sel":""}"><td class="num">${md(d)} <small class="muted">${wd(d)}</small></td>${APPS.map(([a])=>{const x=row(d,a);
-     return `<td class="num g">${x.users||'<span class="z">0</span>'}</td><td class="num">${x.new_users?`<span class="new">+${x.new_users}</span>`:'<span class="z">0</span>'}</td>`}).join("")}
+     return `<td class="num g">${x.users||'<span class="z">0</span>'}</td><td class="num">${x.new_users?`<span class="new">+${x.new_users}</span>`:'<span class="z">0</span>'}</td><td class="num">${x.play_users?fm(x.play_min/x.play_users):'<span class="z">–</span>'}</td>`}).join("")}
      <td class="num g"><b>${tot(d,"users")}</b></td></tr>`).join("")+`</tbody>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -186,7 +197,7 @@ async function load(k){
     const r=await fetch(SB+"/rest/v1/rpc/stat_dashboard",{method:"POST",headers:{apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:k,p_days:14})});
     const j=await r.json();
     if(!j||!j.ok){store.set(null);$("kerr").textContent="키가 맞지 않습니다";$("keybar").hidden=false;return}
-    store.set(k);DATA=j.rows;selDay=null;$("keybar").hidden=true;
+    store.set(k);DATA=j.rows;DL=j.downloads||[];selDay=null;$("keybar").hidden=true;
     $("mode").textContent="실데이터 · "+(j.updated_at?new Date(j.updated_at).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" 갱신":"아직 집계 전");
     render();
   }catch(e){$("kerr").textContent="서버에 연결하지 못했습니다";}
