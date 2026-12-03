@@ -163,7 +163,7 @@ function render(){
         ${k==="unknown"?"":`<div><dt>총 플레이</dt>${DD(r.play_users?fm(r.play_min):null,"앱 신호 전")}</div>
         <div><dt>1인 평균</dt>${DD(r.play_users?fm(r.play_min/r.play_users):null)}</div>
         <div><dt>세션 평균</dt>${DD(r.sessions?fm(r.play_min/r.sessions):null)}</div>`}
-        ${k==="chupop"?`<div><dt>끝난 판</dt>${DD(r.rounds?r.rounds:null)}</div>
+        ${k!=="unknown"?`<div><dt>끝난 판</dt>${DD(r.rounds?r.rounds:null)}</div>
         <div><dt>판당 평균</dt>${DD(r.rounds?fs(r.round_avg_sec):null)}</div>
         <div><dt>판당 중간값</dt>${DD(r.rounds?fs(r.round_med_sec):null)}</div>`:""}</dl>
       <div class="side"><i>운영자 기기 ${r.op}</i><i>개발 시험 ${r.dev||0}</i><i>크몽 ${r.kmong}</i><i>심사 ${r.review}</i></div></button>`}).join("");
