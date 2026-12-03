@@ -1,27 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://atticlab.app/</loc>
-    <lastmod>2026-06-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://atticlab.app/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://atticlab.app/" />
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://atticlab.app/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://atticlab.app/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://atticlab.app/" />
-  </url>
-  <url>
-    <loc>https://atticlab.app/privacy/</loc>
-    <lastmod>2026-05-16</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://atticlab.app/chupop/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://atticlab.app/chudoku/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://atticlab.app/chublock/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://atticlab.app/mornup/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://atticlab.app/privacy/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://atticlab.app/chupop/privacy/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://atticlab.app/chupop/terms/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://atticlab.app/chudoku/privacy/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://atticlab.app/chudoku/terms/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://atticlab.app/chublock/privacy/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://atticlab.app/chublock/terms/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://atticlab.app/mornup/privacy/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>
