@@ -99,10 +99,8 @@ tr.sel td{background:var(--panel2)}
   <section class="panel"><div class="sum" id="sum"></div></section>
   <div class="cards" id="cards"></div>
 
-  <div class="row2">
-    <section class="panel"><h2><span>시간대별 접속</span><small>한국 시각 · 외부 접속자 · 앱 칸을 누르면 그 앱만 진하게</small></h2><div id="hourly"></div><div class="legend" id="lg1"></div></section>
-    <section class="panel"><h2><span id="cTitle">국가별 접속</span><small>외부 접속자</small></h2><div class="cty" id="cty"></div></section>
-  </div>
+  <section class="panel"><h2><span>시간대별 접속</span><small>한국 시각 · 외부 접속자 · 앱 칸을 누르면 그 앱만 진하게</small></h2><div id="hourly"></div><div class="legend" id="lg1"></div></section>
+  <div class="cards" id="ctyrow"></div>
 
   <section class="panel"><h2><span>최근 7일</span><small>외부 접속자 · 앱별 따로</small></h2><div id="week"></div><div class="tablebox"><table id="tbl"></table></div></section>
 </div>
@@ -171,12 +169,11 @@ function render(){
   const hcols=Array.from({length:24},(_,h)=>APPS.map(([a,n,c])=>({v:row(selDay,a).hourly[h],c:V(c),n,on:!selApp||selApp===a})));
   $("hourly").innerHTML=stacked(hcols,Array.from({length:24},(_,h)=>({t:`${h}시`,s:h%3===0?`${h}시`:""})),190);
   $("lg1").innerHTML=APPS.map(([,n,c])=>`<span><i class="dot" style="--c:${V(c)}"></i>${n}</span>`).join("");
-  // 국가 — 12-04 운영자: 앱별로 나눠 보임(전체 합 없음)
+  // 국가 — 12-04 운영자: 앱마다 카드로 가로 나란히(전체 합 없음) · 앱 칸 고르면 그 카드만 진하게
   const ctyOf=a=>{const agg={};(row(selDay,a).countries||"").split(" · ").filter(Boolean).forEach(s=>{const[c,v]=s.split(" ");agg[c]=(agg[c]||0)+ +v});return Object.entries(agg).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
   const ctyRows=(cs,cc)=>{const all=cs.reduce((s,x)=>s+x[1],0);return cs.map(([c,v])=>`<div class="r" style="--c:${V(cc)}"><span>${CN[c]||c}</span><div class="track"><div class="fill" style="width:${v/all*100}%"></div></div><span class="v num"><b>${v}</b> · ${Math.round(v/all*100)}%</span></div>`).join("")};
-  $("cTitle").textContent=`국가별 접속 · ${selApp?APPS.find(a=>a[0]===selApp)[1]:"앱별"}`;
-  $("cty").innerHTML=(selApp?APPS.filter(a=>a[0]===selApp):APPS.filter(([k])=>k!=="unknown"||ctyOf(k).length)).map(([k,n,c])=>{const cs=ctyOf(k);
-    return (selApp?"":`<div class="muted" style="font-size:12px;margin-top:4px"><i class="dot" style="--c:${V(c)};display:inline-block;vertical-align:-1px"></i> ${n}</div>`)+(cs.length?ctyRows(cs,c):selApp?`<div class="empty">이날 외부 접속 없음</div>`:`<div class="muted" style="font-size:12px">외부 접속 없음</div>`)}).join("");
+  $("ctyrow").innerHTML=APPS.filter(([k])=>k!=="unknown"||ctyOf(k).length).map(([k,n,c])=>{const cs=ctyOf(k);
+    return `<section class="panel" style="opacity:${!selApp||selApp===k?1:.45}"><h2><span><i class="dot" style="--c:${V(c)};display:inline-block;vertical-align:-1px"></i> 국가별 접속 · ${n}</span><small>외부 접속자</small></h2><div class="cty">${cs.length?ctyRows(cs,c):`<div class="empty">이날 외부 접속 없음</div>`}</div></section>`}).join("");
   // 7일
   const wd7=[...days].reverse();
   $("week").innerHTML=stacked(wd7.map(d=>APPS.map(([a,n,c])=>({v:row(d,a).users,c:V(c),n,on:!selApp||selApp===a}))),wd7.map(d=>({t:md(d),s:md(d)})),150);
