@@ -148,7 +148,7 @@ function render(){
   const peak=pk.length?pk.reduce((s,r)=>s+r.peak_ccu,0):null;
   $("sum").innerHTML=`
    <div><span class="lab">외부 접속자 (세 앱 합)</span><b class="big num">${tot(selDay,"users")}</b>${delta(tot(selDay,"users"),prev&&tot(prev,"users"))}</div>
-   <div><span class="lab">신규</span><b class="big num">${tot(selDay,"new_users")}</b>${delta(tot(selDay,"new_users"),prev&&tot(prev,"new_users"))}</div>
+   <div><span class="lab">신규 (앱별)</span><span class="num" style="font-size:15px;line-height:1.7">${APPS.filter(([k])=>k!=="unknown"||row(selDay,k).new_users).map(([k,n])=>`${n} <b>${row(selDay,k).new_users}</b>`).join(" · ")}</span></div>
    <div><span class="lab">최고 동접</span>${peak!=null?`<b class="big num">${peak}</b>`:`<b class="big num" style="color:var(--mute)">–</b><span class="muted">앱 신호 붙으면 나옴</span>`}</div>
    <div><span class="lab">따로 센 사람</span><span class="num" style="font-size:15px;line-height:1.7">운영자 기기 ${OPD[selDay]??tot(selDay,"op")}대 · 개발 시험 ${tot(selDay,"dev")}<br>크몽 ${tot(selDay,"kmong")} · 심사 ${RVD[selDay]??tot(selDay,"review")}대</span></div>`;
   // 앱 칸
