@@ -112,7 +112,7 @@ tr.sel td{background:var(--panel2)}
   <section class="panel"><h2><span>최근 7일</span><small>외부 방문자</small></h2><div id="week"></div><div class="tablebox"><table id="tbl"></table></div></section>
 </div>
 <script>
-const CN={KR:"한국",US:"미국",JP:"일본",DE:"독일",TW:"대만",CN:"중국",GB:"영국",FR:"프랑스",VN:"베트남",TH:"태국",ID:"인도네시아",PH:"필리핀",CA:"캐나다",AU:"호주",BR:"브라질",IN:"인도","??":"모름"};
+const RN=new Intl.DisplayNames(["ko"],{type:"region"});const CN={KR:"한국",AU:"호주",US:"미국",GB:"영국",CN:"중국",TW:"대만","??":"모름"};const cn=c=>{if(CN[c])return CN[c];try{return RN.of(c)||c}catch(e){return c}};
 const PG={"/":"메인","/chupop/":"츄팝","/chudoku/":"츄도쿠","/chublock/":"츄블럭","/privacy/":"개인정보","/shuttimer.html":"셧타이머"};
 const pg=k=>PG[k]||k.replace(/^\/(chupop|chudoku|chublock)\/(privacy|terms)\/$/,(m,a,b)=>({chupop:"츄팝",chudoku:"츄도쿠",chublock:"츄블럭"}[a])+" "+(b==="privacy"?"개인정보":"약관"));
 const ref=k=>k==="직접"?"직접 입력·앱":k==="(내부)"?"사이트 안":k;
@@ -142,7 +142,7 @@ function render(){
    <div><span class="lab">가장 많이 본 페이지</span><b class="num" style="font-size:20px">${r.pages?pg(r.pages.split(" · ")[0].split(" ")[0]):"–"}</b></div>
    <div><span class="lab">따로 센 방문</span><span class="num" style="font-size:15px;line-height:1.7">운영자 ${r.op} · 크몽 ${r.kmong} · 심사 ${r.review}</span></div>`;
   $("hourly").innerHTML=bars(r.hourly,Array.from({length:24},(_,h)=>({t:`${h}시`,s:h%3===0?`${h}시`:""})),180);
-  $("refs").innerHTML=list(r.refs,ref);$("pages").innerHTML=list(r.pages,pg);$("cty").innerHTML=list(r.countries,k=>CN[k]||k);
+  $("refs").innerHTML=list(r.refs,ref);$("pages").innerHTML=list(r.pages,pg);$("cty").innerHTML=list(r.countries,k=>cn(k));
   const w=[...days].reverse();
   $("week").innerHTML=bars(w.map(d=>row(d).visitors),w.map(d=>({t:md(d),s:md(d)})),140);
   $("tbl").innerHTML=`<thead><tr><th>날짜</th><th>방문자</th><th>처음</th><th>운영자</th><th>크몽</th><th>심사</th><th>많이 본 페이지</th></tr></thead><tbody>`+
