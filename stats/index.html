@@ -111,7 +111,7 @@ tr.sel td{background:var(--panel2)}
 
 <script>
 const APPS=[["chupop","츄팝","--pop"],["chudoku","츄도쿠","--doku"],["chublock","츄블럭","--block"],["unknown","미구분","--unk"]];
-const CN={KR:"한국",US:"미국",JP:"일본",DE:"독일",TW:"대만",CN:"중국",GB:"영국",FR:"프랑스",VN:"베트남",TH:"태국",ID:"인도네시아",PH:"필리핀",CA:"캐나다",AU:"호주",BR:"브라질",IN:"인도","??":"모름"};
+const RN=new Intl.DisplayNames(["ko"],{type:"region"});const CN={KR:"한국",AU:"호주",US:"미국",GB:"영국",CN:"중국",TW:"대만","??":"모름"};const cn=c=>{if(CN[c])return CN[c];try{return RN.of(c)||c}catch(e){return c}};
 const H=a=>{const r=Array(24).fill(0);for(const[k,v]of Object.entries(a))r[k]=v;return r};
 // 예시: 11-27~11-30 되돌림 시험 결과(실제 배포 전 · 시험용 가짜 신호 제외)
 let DL=[],OPD={},RVD={}; // 애플 다운로드(stat_dashboard downloads)
@@ -172,7 +172,7 @@ function render(){
   $("lg1").innerHTML=APPS.map(([,n,c])=>`<span><i class="dot" style="--c:${V(c)}"></i>${n}</span>`).join("");
   // 국가 — 12-04 운영자: 앱마다 카드로 가로 나란히(전체 합 없음) · 앱 칸 고르면 그 카드만 진하게
   const ctyOf=a=>{const agg={};(row(selDay,a).countries||"").split(" · ").filter(Boolean).forEach(s=>{const[c,v]=s.split(" ");agg[c]=(agg[c]||0)+ +v});return Object.entries(agg).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
-  const ctyRows=(cs,cc)=>{const all=cs.reduce((s,x)=>s+x[1],0);return cs.map(([c,v])=>`<div class="r" style="--c:${V(cc)}"><span>${CN[c]||c}</span><div class="track"><div class="fill" style="width:${v/all*100}%"></div></div><span class="v num"><b>${v}</b> · ${Math.round(v/all*100)}%</span></div>`).join("")};
+  const ctyRows=(cs,cc)=>{const all=cs.reduce((s,x)=>s+x[1],0);return cs.map(([c,v])=>`<div class="r" style="--c:${V(cc)}"><span>${cn(c)}</span><div class="track"><div class="fill" style="width:${v/all*100}%"></div></div><span class="v num"><b>${v}</b> · ${Math.round(v/all*100)}%</span></div>`).join("")};
   $("ctyrow").innerHTML=APPS.filter(([k])=>k!=="unknown"||ctyOf(k).length).map(([k,n,c])=>{const cs=ctyOf(k);
     return `<section class="panel" style="opacity:${!selApp||selApp===k?1:.45}"><h2><span><i class="dot" style="--c:${V(c)};display:inline-block;vertical-align:-1px"></i> 국가별 접속 · ${n}</span><small>외부 접속자</small></h2><div class="cty">${cs.length?ctyRows(cs,c):`<div class="empty">이날 외부 접속 없음</div>`}</div></section>`}).join("");
   // 7일
