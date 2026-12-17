@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>CHEW POP — Play with me!</title>
+<meta name="description" content="Your friend invited you to CHEW POP! Install the game and enter the friend code to become friends." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CHEW POP" />
+<meta property="og:title" content="CHEW POP — Play with me!" />
+<meta property="og:description" content="Your friend invited you to CHEW POP! Install and enter the friend code to become friends." />
+<meta property="og:url" content="https://atticlab.app/chupop/invite/" />
+<meta property="og:image" content="https://atticlab.app/chupop/invite/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="apple-itunes-app" content="app-id=6835144592" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../icon.png" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FFF0E0;color:#4A1E8C;font-family:'Fredoka',-apple-system,system-ui,sans-serif;text-align:center}
+  .c{max-width:420px;padding:28px 20px}
+  img.h{width:100%;max-width:360px}
+  h1{font-size:26px;margin:10px 0 4px}
+  p{margin:6px 0;color:#6A4A9C}
+  .code{display:inline-block;margin:14px 0;padding:12px 26px;background:#fff;border:3px solid #E6C9A8;border-radius:18px;font-size:34px;font-weight:700;color:#E0456B;letter-spacing:2px}
+  .b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .b a{display:block;padding:12px 18px;border-radius:999px;background:#FFC93C;color:#4A1E8C;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="c">
+  <img class="h" src="og.jpg" alt="CHEW POP" />
+  <h1>Play CHEW POP with me!</h1>
+  <p id="how">Install the game, then open Ranking &gt; Friends and enter this code.</p>
+  <div class="code" id="code" hidden></div>
+  <div class="b">
+    <a id="ios" href="https://apps.apple.com/app/id6835144592">App Store</a>
+    <a id="and" href="https://play.google.com/store/apps/details?id=com.chupop.app">Google Play</a>
+  </div>
+</div>
+<script>
+  // 12-17 초대 링크 하나로 두 스토어: 아이폰·아이패드 = 앱스토어 · 안드로이드 = 플레이스토어 · 그 밖(PC) = 두 단추 · ?code= 는 화면에 크게(복사용)
+  var q = new URLSearchParams(location.search), code = (q.get('code') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12);
+  if (code) { var el = document.getElementById('code'); el.textContent = code; el.hidden = false; }
+  var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document), and = /Android/i.test(ua);
+  var go = ios ? document.getElementById('ios').href : and ? document.getElementById('and').href : null;
+  if (go) setTimeout(function () { location.href = go; }, code ? 1800 : 300);
+</script>
+</body>
+</html>
