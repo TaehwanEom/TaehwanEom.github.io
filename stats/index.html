@@ -152,7 +152,7 @@ function render(){
   const S=(lab,v)=>`<div><span class="lab">${lab}</span><b class="num">${v??"–"}</b></div>`;
   $("sum").innerHTML=APPS.filter(([k])=>k!=="unknown").map(([k,n,c])=>{const r=row(selDay,k);
     return `<section class="panel sumc" style="--c:${V(c)}"><div class="name"><span class="dot"></span>${n}</div><div class="s3">${S("외부 접속자",r.users)}${S("신규",r.new_users)}${S("최고 동접",r.peak_ccu)}</div></section>`}).join("")
-   +`<section class="panel sumc"><div class="name">따로 센 사람</div><div class="num" style="font-size:14px;line-height:1.8;margin-top:10px">운영자 기기 ${OPD[selDay]??tot(selDay,"op")}대 · 개발 시험 ${tot(selDay,"dev")}<br>크몽 ${tot(selDay,"kmong")} · 심사 ${RVD[selDay]??tot(selDay,"review")}대</div></section>`;
+   +`<section class="panel sumc"><div class="name">따로 센 사람</div><div class="num" style="font-size:14px;line-height:1.8;margin-top:10px">운영자 기기 ${OPD[selDay]??tot(selDay,"op")}대 · 개발 시험 ${tot(selDay,"dev")}<br>심사 ${RVD[selDay]??tot(selDay,"review")}대</div></section>`;
   // 앱 칸
   $("cards").innerHTML=APPS.map(([k,n,c])=>{const r=row(selDay,k),wk=[...days].reverse().map(d=>row(d,k).users);
     return `<button class="card" style="--c:${V(c)}" aria-pressed="${k===selApp}" data-a="${k}">
@@ -168,7 +168,7 @@ function render(){
         ${k!=="unknown"?`<div><dt>끝난 판</dt>${DD(r.rounds?r.rounds:null)}</div>
         <div><dt>판당 평균</dt>${DD(r.rounds?fs(r.round_avg_sec):null)}</div>
         <div><dt>판당 중간값</dt>${DD(r.rounds?fs(r.round_med_sec):null)}</div>`:""}</dl>
-      <div class="side"><i>운영자 기기 ${r.op}</i><i>개발 시험 ${r.dev||0}</i><i>크몽 ${r.kmong}</i><i>심사 ${r.review}</i></div></button>`}).join("");
+      <div class="side"><i>운영자 기기 ${r.op}</i><i>개발 시험 ${r.dev||0}</i><i>심사 ${r.review}</i></div></button>`}).join("");
   // 시간대
   const hcols=Array.from({length:24},(_,h)=>APPS.map(([a,n,c])=>({v:row(selDay,a).hourly[h],c:V(c),n,on:!selApp||selApp===a})));
   $("hourly").innerHTML=stacked(hcols,Array.from({length:24},(_,h)=>({t:`${h}시`,s:h%3===0?`${h}시`:""})),190);

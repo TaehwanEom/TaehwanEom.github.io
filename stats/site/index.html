@@ -140,13 +140,13 @@ function render(){
   $("sum").innerHTML=`<div><span class="lab">외부 방문자</span><b class="big num">${r.visitors}</b>${delta(r.visitors,p&&p.visitors)}</div>
    <div><span class="lab">처음 온 방문자</span><b class="big num">${r.new_visitors}</b>${delta(r.new_visitors,p&&p.new_visitors)}</div>
    <div><span class="lab">가장 많이 본 페이지</span><b class="num" style="font-size:20px">${r.pages?pg(r.pages.split(" · ")[0].split(" ")[0]):"–"}</b></div>
-   <div><span class="lab">따로 센 방문</span><span class="num" style="font-size:15px;line-height:1.7">운영자 ${r.op} · 크몽 ${r.kmong} · 심사 ${r.review}</span></div>`;
+   <div><span class="lab">따로 센 방문</span><span class="num" style="font-size:15px;line-height:1.7">운영자 ${r.op} · 심사 ${r.review}</span></div>`;
   $("hourly").innerHTML=bars(r.hourly,Array.from({length:24},(_,h)=>({t:`${h}시`,s:h%3===0?`${h}시`:""})),180);
   $("refs").innerHTML=list(r.refs,ref);$("pages").innerHTML=list(r.pages,pg);$("cty").innerHTML=list(r.countries,k=>cn(k));
   const w=[...days].reverse();
   $("week").innerHTML=bars(w.map(d=>row(d).visitors),w.map(d=>({t:md(d),s:md(d)})),140);
-  $("tbl").innerHTML=`<thead><tr><th>날짜</th><th>방문자</th><th>처음</th><th>운영자</th><th>크몽</th><th>심사</th><th>많이 본 페이지</th></tr></thead><tbody>`+
-   days.map(d=>{const x=row(d);return `<tr class="${d===selDay?"sel":""}"><td class="num">${md(d)} <small class="muted">${wd(d)}</small></td><td class="num"><b>${x.visitors}</b></td><td class="num">${x.new_visitors?`<span class="new">+${x.new_visitors}</span>`:'<span class="z">0</span>'}</td><td class="num">${x.op}</td><td class="num">${x.kmong}</td><td class="num">${x.review}</td><td>${x.pages?pg(x.pages.split(" · ")[0].split(" ")[0]):"–"}</td></tr>`}).join("")+`</tbody>`;
+  $("tbl").innerHTML=`<thead><tr><th>날짜</th><th>방문자</th><th>처음</th><th>운영자</th><th>심사</th><th>많이 본 페이지</th></tr></thead><tbody>`+
+   days.map(d=>{const x=row(d);return `<tr class="${d===selDay?"sel":""}"><td class="num">${md(d)} <small class="muted">${wd(d)}</small></td><td class="num"><b>${x.visitors}</b></td><td class="num">${x.new_visitors?`<span class="new">+${x.new_visitors}</span>`:'<span class="z">0</span>'}</td><td class="num">${x.op}</td><td class="num">${x.review}</td><td>${x.pages?pg(x.pages.split(" · ")[0].split(" ")[0]):"–"}</td></tr>`}).join("")+`</tbody>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b){selDay=b.dataset.d;render()}});
 const SB="https://ozphlksrmgzumtvqpdpp.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im96cGhsa3NybWd6dW10dnFwZHBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzOTczNjksImV4cCI6MjEwOTk3MzM2OX0.pFBr51_UMirXHDd5tS3qL2wNohyBtmn1DF_9oYInIHU";
