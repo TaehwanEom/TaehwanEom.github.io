@@ -105,6 +105,7 @@ tr.sel td{background:var(--panel2)}
 
   <section class="panel"><h2><span>시간대별 접속</span><small>한국 시각 · 외부 접속자 · 앱 칸을 누르면 그 앱만 진하게</small></h2><div id="hourly"></div><div class="legend" id="lg1"></div></section>
   <div class="cards" id="ctyrow"></div>
+  <div class="cards" id="ctytot"></div>
 
   <section class="panel"><h2><span>최근 7일</span><small>외부 접속자 · 앱별 따로</small></h2><div id="week"></div><div class="tablebox"><table id="tbl"></table></div></section>
 
@@ -118,7 +119,7 @@ const RN=new Intl.DisplayNames(["ko"],{type:"region"});const CN={KR:"한국",AU:
 const H=a=>{const r=Array(24).fill(0);for(const[k,v]of Object.entries(a))r[k]=v;return r};
 // 예시: 11-27~11-30 되돌림 시험 결과(실제 배포 전 · 시험용 가짜 신호 제외)
 let DL=[],OPD={},RVD={},RET=null,PF={}; // PF = 12-21 아이폰·안드로이드(stat_dashboard platforms) · // RET = stat_retention data // 애플 다운로드(stat_dashboard downloads)
-let DATA=[];
+let DATA=[],CT=[];
 let selDay,selApp=null;
 const $=id=>document.getElementById(id), V=v=>`var(${v})`;
 const EMPTY={users:0,new_users:0,peak_ccu:null,hourly:Array(24).fill(0),countries:null,op:0,kmong:0,review:0};
@@ -181,6 +182,9 @@ function render(){
   const ctyRows=(cs,cc,nw={})=>{const all=cs.reduce((s,x)=>s+x[1],0);return cs.map(([c,v])=>`<div class="r" style="--c:${V(cc)}"><span>${cn(c)}${nw[c]?`<br><span class="new">신규 가입 ${nw[c]}</span>`:""}</span><div class="track"><div class="fill" style="width:${v/all*100}%"></div></div><span class="v num"><b>${v}</b> · ${Math.round(v/all*100)}%</span></div>`).join("")};
   $("ctyrow").innerHTML=APPS.filter(([k])=>k!=="unknown"||ctyOf(k).length).map(([k,n,c])=>{const cs=ctyOf(k);
     return `<section class="panel" style="opacity:${!selApp||selApp===k?1:.45}"><h2><span><i class="dot" style="--c:${V(c)};display:inline-block;vertical-align:-1px"></i> 국가별 접속 · ${n}</span><small>외부 접속자</small></h2><div class="cty">${cs.length?ctyRows(cs,c,nwOf(k)):`<div class="empty">이날 외부 접속 없음</div>`}</div></section>`}).join("");
+  // 12-21 운영자: 국가별 누적(11-27 집계 시작부터 · 날짜 골라도 그대로)
+  $("ctytot").innerHTML=APPS.filter(([k])=>CT.some(x=>x.app===k)).map(([k,n,c])=>{const cs=CT.filter(x=>x.app===k).map(x=>[x.country,x.n]);
+    return `<section class="panel" style="opacity:${!selApp||selApp===k?1:.45}"><h2><span><i class="dot" style="--c:${V(c)};display:inline-block;vertical-align:-1px"></i> 국가별 누적 · ${n}</span><small>11/27부터 · 외부 사람</small></h2><div class="cty">${ctyRows(cs,c)}</div></section>`}).join("");
   // 7일
   const wd7=[...days].reverse();
   $("week").innerHTML=stacked(wd7.map(d=>APPS.map(([a,n,c])=>({v:row(d,a).users,c:V(c),n,on:!selApp||selApp===a}))),wd7.map(d=>({t:md(d),s:md(d)})),150);
@@ -214,7 +218,7 @@ async function load(k){
     const r=await fetch(SB+"/rest/v1/rpc/stat_dashboard",{method:"POST",headers:{apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:k,p_days:14})});
     const j=await r.json();
     if(!j||!j.ok){store.set(null);$("kerr").textContent="키가 맞지 않습니다";$("keybar").hidden=false;return}
-    store.set(k);DATA=j.rows;DL=j.downloads||[];OPD=j.op_devices||{};RVD=j.review_devices||{};PF={};(j.platforms||[]).forEach(p=>PF[p.day+"|"+p.app]=p);selDay=null;$("keybar").hidden=true;
+    store.set(k);DATA=j.rows;DL=j.downloads||[];CT=j.country_total||[];OPD=j.op_devices||{};RVD=j.review_devices||{};PF={};(j.platforms||[]).forEach(p=>PF[p.day+"|"+p.app]=p);selDay=null;$("keybar").hidden=true;
     $("mode").textContent="실데이터 · "+(j.updated_at?new Date(j.updated_at).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" 갱신":"아직 집계 전");
     render();
     fetch(SB+"/rest/v1/rpc/stat_retention",{method:"POST",headers:{apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:k})}).then(x=>x.json()).then(x=>{if(x&&x.ok){RET=x.data;renderRet()}}).catch(()=>{});
