@@ -67,7 +67,7 @@ svg text{fill:var(--mute);font-family:var(--f-num);font-size:10px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
 .legend span{display:flex;align-items:center;gap:5px}
 .cty{display:grid;gap:10px}
-.cty .r{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:10px;font-size:13px}
+.cty .r{display:grid;grid-template-columns:72px 1fr 64px;align-items:center;gap:10px;font-size:13px}
 .cty .track{height:10px;border-radius:5px;background:var(--panel2);overflow:hidden}
 .cty .fill{height:100%;border-radius:5px;background:var(--c)}
 .cty .v{text-align:right;color:var(--mute)} .cty .v b{color:var(--ink)}
@@ -177,9 +177,10 @@ function render(){
   $("lg1").innerHTML=APPS.map(([,n,c])=>`<span><i class="dot" style="--c:${V(c)}"></i>${n}</span>`).join("");
   // 국가 — 12-04 운영자: 앱마다 카드로 가로 나란히(전체 합 없음) · 앱 칸 고르면 그 카드만 진하게
   const ctyOf=a=>{const agg={};(row(selDay,a).countries||"").split(" · ").filter(Boolean).forEach(s=>{const[c,v]=s.split(" ");agg[c]=(agg[c]||0)+ +v});return Object.entries(agg).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
-  const ctyRows=(cs,cc)=>{const all=cs.reduce((s,x)=>s+x[1],0);return cs.map(([c,v])=>`<div class="r" style="--c:${V(cc)}"><span>${cn(c)}</span><div class="track"><div class="fill" style="width:${v/all*100}%"></div></div><span class="v num"><b>${v}</b> · ${Math.round(v/all*100)}%</span></div>`).join("")};
+  const nwOf=a=>{const m={};(row(selDay,a).countries_new||"").split(" · ").filter(Boolean).forEach(s=>{const[c,v]=s.split(" ");m[c]=(m[c]||0)+ +v});return m};
+  const ctyRows=(cs,cc,nw={})=>{const all=cs.reduce((s,x)=>s+x[1],0);return cs.map(([c,v])=>`<div class="r" style="--c:${V(cc)}"><span>${cn(c)}${nw[c]?`<br><span class="new">신규 가입 ${nw[c]}</span>`:""}</span><div class="track"><div class="fill" style="width:${v/all*100}%"></div></div><span class="v num"><b>${v}</b> · ${Math.round(v/all*100)}%</span></div>`).join("")};
   $("ctyrow").innerHTML=APPS.filter(([k])=>k!=="unknown"||ctyOf(k).length).map(([k,n,c])=>{const cs=ctyOf(k);
-    return `<section class="panel" style="opacity:${!selApp||selApp===k?1:.45}"><h2><span><i class="dot" style="--c:${V(c)};display:inline-block;vertical-align:-1px"></i> 국가별 접속 · ${n}</span><small>외부 접속자</small></h2><div class="cty">${cs.length?ctyRows(cs,c):`<div class="empty">이날 외부 접속 없음</div>`}</div></section>`}).join("");
+    return `<section class="panel" style="opacity:${!selApp||selApp===k?1:.45}"><h2><span><i class="dot" style="--c:${V(c)};display:inline-block;vertical-align:-1px"></i> 국가별 접속 · ${n}</span><small>외부 접속자</small></h2><div class="cty">${cs.length?ctyRows(cs,c,nwOf(k)):`<div class="empty">이날 외부 접속 없음</div>`}</div></section>`}).join("");
   // 7일
   const wd7=[...days].reverse();
   $("week").innerHTML=stacked(wd7.map(d=>APPS.map(([a,n,c])=>({v:row(d,a).users,c:V(c),n,on:!selApp||selApp===a}))),wd7.map(d=>({t:md(d),s:md(d)})),150);
