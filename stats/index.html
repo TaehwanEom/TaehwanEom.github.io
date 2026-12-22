@@ -217,7 +217,8 @@ async function load(k){
   try{
     const r=await fetch(SB+"/rest/v1/rpc/stat_dashboard",{method:"POST",headers:{apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:k,p_days:14})});
     const j=await r.json();
-    if(!j||!j.ok){store.set(null);$("kerr").textContent="키가 맞지 않습니다";$("keybar").hidden=false;return}
+    if(j&&j.ok===false){store.set(null);$("kerr").textContent="키가 맞지 않습니다";$("keybar").hidden=false;return}
+    if(!j||!j.ok){$("kerr").textContent="서버 응답 오류 · 잠시 뒤 다시 불러옵니다";$("keybar").hidden=false;setTimeout(()=>load(k),5000);return}  // 12-22 일시 오류에 키 지우던 것 막음
     store.set(k);DATA=j.rows;DL=j.downloads||[];CT=j.country_total||[];OPD=j.op_devices||{};RVD=j.review_devices||{};PF={};(j.platforms||[]).forEach(p=>PF[p.day+"|"+p.app]=p);selDay=null;$("keybar").hidden=true;
     $("mode").textContent="실데이터 · "+(j.updated_at?new Date(j.updated_at).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" 갱신":"아직 집계 전");
     render();
