@@ -109,6 +109,7 @@ tr.sel td{background:var(--panel2)}
 
   <section class="panel"><h2><span>최근 7일</span><small>외부 접속자 · 앱별 따로</small></h2><div id="week"></div><div class="tablebox"><table id="tbl"></table></div></section>
 
+  <section class="panel"><h2><span>츄블럭 어드벤처</span><small>주마다 새로 시작(월 09:00) · 운영자 기기는 인원에서 뺌 · 앱 업데이트를 받고 켠 사람부터 잡힘</small></h2><div id="adv"></div></section>
   <section class="panel"><h2><span>유지율</span><small>외부 접속자만 · 처음 들어온 날 기준 · 다음 날·7일 뒤 = 그날 다시 들어온 사람 · 지금도 옴 = 들어온 지 7일 넘은 사람 중 최근 7일 안에 다시 온 사람</small></h2><div id="ret" style="display:grid;gap:12px"></div></section>
   <section class="panel"><h2><span>처음 들어온 날별 유지</span><small>외부 접속자 · 칸 = 다시 들어온 사람 / 그날 처음 온 사람 · 회색 = 아직 그날이 안 됨</small></h2><div class="tablebox"><table id="rtbl"></table></div></section>
 </div>
@@ -208,6 +209,16 @@ function renderRet(){ // 12-15 운영자: 유지율 · 나라별 유지
     ds.map(d=>`<tr><td class="num">${md(d)} <small class="muted">${wd(d)}</small></td>${A.map(([a])=>{const r=rows.find(z=>z.app===a&&z.d0===d);
       return r?`<td class="num g">${r.n}</td><td class="num">${Q(r.d1,r.n)}</td><td class="num">${Q(r.d7,r.n)}</td><td class="num">${Q(r.d14,r.n)}</td>`:`<td class="num g"><span class="z">0</span></td><td></td><td></td><td></td>`}).join("")}</tr>`).join("")+`</tbody>`;
 }
+let ADV=null;
+function renderAdv(){ // 12-23 운영자: 어드벤처 진행·다 깬 사람(stat_block_adv · sql 161)
+  if(!ADV){$("adv").innerHTML=`<div class="empty">키를 넣으면 보입니다</div>`;return}
+  if(!ADV.length){$("adv").innerHTML=`<div class="empty">아직 들어온 기록 없음</div>`;return}
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),T=t=>new Date(t).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
+  const W=w=>{const f=x=>{const d=new Date(x);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()},t=w*604800000+4*86400000;return f(t)+" ~ "+f(t+6*86400000)};
+  $("adv").innerHTML=[...new Set(ADV.map(r=>r.week))].map(w=>{const x=ADV.filter(r=>r.week===w),e=x.filter(r=>!r.op);
+    return `<h2 style="margin-top:10px"><span>${W(w)}</span><small>한 사람 <b class="num">${e.length}</b>명 · 다 깬 사람 <b class="num">${e.filter(r=>r.all_at).length}</b>명</small></h2>
+    <div class="tablebox"><table><thead><tr><th>닉네임</th><th>나라</th><th>깬 레벨</th><th>마지막 기록</th><th>다 깬 때</th></tr></thead><tbody>${x.map(r=>`<tr><td>${esc(r.nickname)}${r.op?' <small class="muted">운영자</small>':""}</td><td>${r.country?cn(r.country):"–"}</td><td class="num"><b>${r.lv}</b><small class="muted"> / ${r.total}</small></td><td class="num">${T(r.updated_at)}</td><td class="num">${r.all_at?`<span class="new">${T(r.all_at)}</span>`:'<span class="z">–</span>'}</td></tr>`).join("")}</tbody></table></div>`}).join("");
+}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.d){selDay=b.dataset.d;render()} if(b.dataset.a){selApp=selApp===b.dataset.a?null:b.dataset.a;render()}});
 const SB="https://ozphlksrmgzumtvqpdpp.supabase.co", ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im96cGhsa3NybWd6dW10dnFwZHBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzOTczNjksImV4cCI6MjEwOTk3MzM2OX0.pFBr51_UMirXHDd5tS3qL2wNohyBtmn1DF_9oYInIHU";
@@ -222,12 +233,13 @@ async function load(k){
     store.set(k);DATA=j.rows;DL=j.downloads||[];CT=j.country_total||[];OPD=j.op_devices||{};RVD=j.review_devices||{};PF={};(j.platforms||[]).forEach(p=>PF[p.day+"|"+p.app]=p);selDay=null;$("keybar").hidden=true;
     $("mode").textContent="실데이터 · "+(j.updated_at?new Date(j.updated_at).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" 갱신":"아직 집계 전");
     render();
+    fetch(SB+"/rest/v1/rpc/stat_block_adv",{method:"POST",headers:{apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:k})}).then(x=>x.json()).then(x=>{if(x&&x.ok){ADV=x.rows||[];renderAdv()}}).catch(()=>{});
     fetch(SB+"/rest/v1/rpc/stat_retention",{method:"POST",headers:{apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"},body:JSON.stringify({p_key:k})}).then(x=>x.json()).then(x=>{if(x&&x.ok){RET=x.data;renderRet()}}).catch(()=>{});
   }catch(e){$("kerr").textContent="서버에 연결하지 못했습니다";}
 }
 try{const m=location.hash.match(/k=([0-9a-f]{16,64})/);if(m){store.set(m[1]);history.replaceState(null,"",location.pathname)}}catch{}
 $("keybar").addEventListener("submit",e=>{e.preventDefault();$("kerr").textContent="";load($("key").value.trim())});
-render();renderRet();load(store.get());
+render();renderRet();renderAdv();load(store.get());
 setInterval(()=>load(store.get()),5*60*1000);
 </script>
 
