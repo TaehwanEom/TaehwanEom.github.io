@@ -148,7 +148,8 @@ function stacked(cols,labels,Hh){ // 앱별 나란히(합치지 않음) · cols:
 // 12-21 운영자: 외부 접속자를 아이폰·안드로이드로 나눔(서버 ua 기준)
 const PL=(d,k)=>{const p=PF[d+"|"+k];return k==="unknown"?"":`<div class="muted" style="font-size:12px;margin-top:6px">아이폰 <b class="num">${p?p.ios:0}</b> · 안드로이드 <b class="num">${p?p.android:0}</b></div>`};
 function render(){
-  const days=[...new Set(DATA.map(r=>r.day))].sort().reverse().slice(0,7);
+  const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);  // 12-25 접속자 0이어도 오늘(한국) 칸은 바로
+  const days=[...new Set([today,...DATA.map(r=>r.day)])].sort().reverse().slice(0,7);
   if(!selDay)selDay=days[0];
   const prev=days[days.indexOf(selDay)+1];
   $("days").innerHTML=days.map(d=>`<button aria-pressed="${d===selDay}" data-d="${d}">${md(d)} <small>${wd(d)}</small></button>`).join("");
