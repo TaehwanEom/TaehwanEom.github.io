@@ -5,112 +5,309 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AtticLab</title>
 <link rel="canonical" href="https://atticlab.app/">
-<meta name="description" content="AtticLab apps: CHEW POP, a one-minute candy puzzle, CHUDOKU, a candy logic puzzle, ChuBlock Splash, a juicy block puzzle, and MornUp, a mission alarm." />
+<meta name="description" content="AtticLab is a small independent studio in South Korea. Games: CHEW POP, CHUDOKU and ChuBlock Splash. Apps: MornUp and ShutTimer." />
+<meta name="theme-color" content="#0e0d14" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="AtticLab" />
-<meta property="og:description" content="AtticLab apps: CHEW POP, a one-minute candy puzzle, CHUDOKU, a candy logic puzzle, ChuBlock Splash, a juicy block puzzle, and MornUp, a mission alarm." />
+<meta property="og:description" content="AtticLab is a small independent studio in South Korea. Games: CHEW POP, CHUDOKU and ChuBlock Splash. Apps: MornUp and ShutTimer." />
 <meta property="og:url" content="https://atticlab.app/" />
 <meta property="og:image" content="https://atticlab.app/assets/og-home.png" />
 <link rel="icon" href="/assets/favicon.png" />
+<script>
+  // 언어: 고른 것 → 없으면 브라우저 언어(한국어만 한국어, 나머지 영어)
+  (function(){var l;try{l=localStorage.getItem('al_lang')}catch(e){}
+    if(l!=='ko'&&l!=='en')l=/^ko/i.test(navigator.language||'')?'ko':'en';
+    document.documentElement.lang=l})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;1,800;1,900&display=swap" rel="stylesheet" />
-<!-- 11-18 운영자: 첫 화면 = 셧타이머 한 앱 페이지 → AtticLab 회사 소개 + 앱 카드(마크 = 운영자 제공 · 옛 첫 화면은 git 93bba54 의 index.html) -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;1,900&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="/assets/home/hero.webp" />
 <style>
-  :root { --ink:#0b0b0b; --paper:#fff; --muted:#5c5c5c; --font:'Archivo',-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+  :root { --bg:#0e0d14; --panel:#191722; --line:#2c2938; --ink:#fff; --soft:#b9b5c6; --pop:#ffd23f; --font:'Archivo','Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--font); }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
-  header { padding:72px 0 40px; text-align:center; }
-  header img { width:min(620px, 100%); height:auto; mix-blend-mode:multiply; }
-  .group { margin:24px 0 0; font-size:22px; font-style:italic; font-weight:900; text-transform:uppercase; letter-spacing:.04em; }
-  .apps { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; padding:16px 0 48px; }
-  .card { border:4px solid var(--ink); border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:14px; background:var(--paper); box-shadow:8px 8px 0 var(--ink); }
-  .card img { width:84px; height:84px; border-radius:20px; }
-  .card h2 { margin:0; font-size:28px; font-style:italic; font-weight:900; text-transform:uppercase; }
-  .card p { margin:0; color:var(--muted); font-weight:500; line-height:1.45; }
-  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; }
-  .tag, .btn { font-size:13px; font-weight:700; padding:7px 12px; border-radius:999px; border:2px solid var(--ink); text-decoration:none; color:var(--ink); }
-  .btn { background:var(--ink); color:var(--paper); }
-  .btn:hover { opacity:.85; }
-  a.more { font-weight:700; color:var(--ink); }
-  .about { max-width:640px; margin:28px auto 0; color:var(--muted); font-size:18px; font-weight:500; line-height:1.5; }
-  .contact { border:4px solid var(--ink); border-radius:18px; padding:24px; margin:16px 0 56px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px 32px; }
-  .contact p { margin:0; max-width:560px; color:var(--muted); font-weight:500; line-height:1.45; }
-  .contact .btn { font-size:15px; padding:11px 20px; }
-  footer { border-top:4px solid var(--ink); padding:28px 0 48px; display:flex; flex-wrap:wrap; gap:12px 28px; font-size:14px; font-weight:500; }
-  footer a { color:var(--ink); }
+  html { scroll-behavior:smooth; scroll-padding-top:84px; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-weight:500; line-height:1.6; word-break:keep-all; -webkit-font-smoothing:antialiased; }
+  html[lang=ko] [data-l=en], html[lang=en] [data-l=ko] { display:none; }
+  a { color:inherit; }
+  :focus-visible { outline:3px solid var(--pop); outline-offset:3px; }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
+
+  .top { position:sticky; top:0; z-index:5; background:var(--bg); }
+  .top .wrap { display:flex; align-items:center; gap:36px; height:76px; }
+  .mark { margin-right:auto; line-height:0; }
+  .mark img { height:42px; width:auto; filter:invert(1); mix-blend-mode:screen; }
+  .top nav { display:flex; gap:36px; }
+  .top nav a { text-decoration:none; font-weight:700; font-size:16px; }
+  .top nav a:hover { color:var(--pop); }
+  .lang { display:flex; gap:4px; padding-left:24px; border-left:1px solid var(--line); }
+  .lang button { all:unset; cursor:pointer; padding:10px 9px; font-size:14px; font-weight:700; color:#8c879c; }
+  .lang button:focus-visible { outline:3px solid var(--pop); }
+  html[lang=ko] .lang [data-set=ko], html[lang=en] .lang [data-set=en] { color:var(--ink); }
+
+  .hero { position:relative; }
+  .slides { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .slides::-webkit-scrollbar { display:none; }
+  .slide { --tint:#1d1145; position:relative; flex:0 0 100%; overflow:hidden; scroll-snap-align:start; scroll-snap-stop:always; background:linear-gradient(100deg,#0e0d14 20%,var(--tint) 75%,#0e0d14); }
+  .slide.block { --tint:#4a1216; }
+  .slide.morn { background:#fff; color:#000; }
+  .ctrl { position:absolute; left:0; right:0; bottom:22px; pointer-events:none; }
+  .ctrl .wrap { display:flex; align-items:center; gap:10px; min-height:0 !important; flex-direction:row !important; padding-top:0 !important; padding-bottom:0 !important; }
+  .ctrl button { all:unset; pointer-events:auto; cursor:pointer; box-sizing:border-box; }
+  .ctrl button:focus-visible { outline:3px solid var(--pop); outline-offset:2px; }
+  .ctrl .dot { width:34px; height:28px; display:grid; place-items:center; }
+  .dot::before { content:""; width:100%; height:6px; border-radius:3px; background:#8a8598; transform:skewX(-22deg); }
+  .dot[aria-current=true]::before { background:var(--pop); box-shadow:0 0 0 2px #0e0d14; }
+  .ctrl .arrow { width:44px; height:44px; border-radius:8px; background:#0e0d14b3; color:#fff; display:grid; place-items:center; }
+  .ctrl .arrow[data-step='-1'] { margin-left:auto; }
+  .ctrl .arrow:hover { background:var(--pop); color:#16130a; }
+  .hero .art { position:absolute; inset:0 0 0 auto; width:min(1120px,72vw); height:100%; object-fit:cover; object-position:58% 40%;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 42%,#000 86%,transparent),linear-gradient(#000 80%,transparent); -webkit-mask-composite:source-in;
+    mask:linear-gradient(90deg,transparent,#000 42%,#000 86%,transparent),linear-gradient(#000 80%,transparent); mask-composite:intersect; }
+  .slide .wrap { position:relative; min-height:620px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding-top:40px; padding-bottom:88px; }
+  .state { display:flex; align-items:center; gap:10px; font-size:15px; font-weight:700; color:var(--soft); }
+  .state b { color:var(--pop); }
+  .state i { width:9px; height:9px; border-radius:50%; background:var(--pop); }
+  .title { margin:14px 0 18px; font-size:clamp(56px,8vw,104px); font-style:italic; font-weight:900; line-height:.92; letter-spacing:-.02em; }
+  .slide.block .title { font-size:clamp(52px,6.2vw,84px); }
+  .slide p { margin:0 0 32px; max-width:430px; font-size:19px; color:#e9e6f2; text-shadow:0 1px 12px #0e0d14; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:14px 24px; border-radius:8px; background:var(--pop); color:#16130a; font-weight:700; text-decoration:none; transition:transform .15s; }
+  .btn.line { background:#0e0d14a6; color:#fff; box-shadow:inset 0 0 0 2px #ffffff59; }
+  .slide.morn .art { object-fit:contain; object-position:50% 100%; -webkit-mask:none; mask:none; }
+  .slide.morn p { color:#333; text-shadow:none; }
+  .slide.morn .state, .slide.morn .state b { color:#000; }
+  .slide.morn .state i { background:#000; }
+  .slide.morn .btn { background:#000; color:#fff; }
+  .slide.morn .btn.line { background:#fff; color:#000; box-shadow:inset 0 0 0 2px #000; }
+  .btn:hover { transform:translateY(-2px); }
+
+  main section { padding:64px 0 0; }
+  main h2 { display:flex; align-items:center; gap:14px; margin:0 0 26px; font-size:36px; font-weight:900; line-height:1.2; }
+  html[lang=en] main h2 { font-style:italic; text-transform:uppercase; }
+  main h2::before { content:""; width:20px; height:28px; border:5px solid var(--pop); transform:skewX(-22deg); margin-left:6px; }
+  .grid { display:grid; gap:24px; grid-template-columns:repeat(3,1fr); }
+  .grid.two { grid-template-columns:repeat(2,1fr); }
+  .card { display:flex; flex-direction:column; overflow:hidden; border-radius:14px; background:var(--panel); }
+  .pic { display:block; position:relative; overflow:hidden; aspect-ratio:1024/500; background:#000; }
+  .pic > img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s; }
+  .card:hover .pic > img { transform:scale(1.04); }
+  .pic.morn { background:#fff; }
+  .pic.morn > img { object-fit:contain; object-position:50% 100%; }
+  .pic.shut { background:#121318; }
+  .pic.shut > img { object-position:50% 12%; }
+  .txt { flex:1; display:flex; flex-direction:column; align-items:flex-start; padding:22px 24px 24px; }
+  h3 { margin:0; font-size:24px; font-style:italic; font-weight:900; line-height:1.2; }
+  h3 small { font-size:15px; font-style:normal; font-weight:700; color:var(--soft); margin-left:6px; }
+  .txt p { margin:8px 0 18px; color:var(--soft); }
+  .txt .row { margin-top:auto; gap:8px; }
+  .chip { padding:8px 14px; border-radius:7px; font-size:14px; font-weight:700; text-decoration:none; background:#fff; color:#16131f; }
+  .chip:hover { background:var(--pop); }
+  span.chip { background:none; color:#a7a2b6; box-shadow:inset 0 0 0 1px #474256; }
+  span.chip:hover { background:none; }
+
+  .studio { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:56px; }
+  .studio p { margin:0 0 16px; font-size:19px; color:var(--soft); max-width:500px; }
+  .studio img { display:block; width:100%; height:auto; border-radius:14px; }
+  .biz { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px 40px; margin-top:64px; padding:36px 40px; border-radius:14px; background:var(--pop); color:#16130a; }
+  main .biz h2 { margin:0 0 4px; font-size:28px; }
+  main .biz h2::before { display:none; }
+  .biz p { margin:0; }
+  .biz .btn { background:#16130a; color:#fff; }
+
+  footer { margin-top:72px; border-top:1px solid var(--line); padding:28px 0 44px; font-size:14px; color:var(--soft); }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 22px; }
+  footer a { text-underline-offset:3px; }
+
+  @media (max-width:960px) { .grid { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:760px) {
+    .wrap { padding:0 20px; }
+    .top .wrap { height:64px; }
+    .top nav { display:none; }
+    .mark img { height:34px; }
+    .lang { border:0; padding:0; }
+    .hero .art { position:static; display:block; width:100%; height:auto; aspect-ratio:4/3; object-position:60% 40%;
+      -webkit-mask:linear-gradient(#000 70%,transparent); mask:linear-gradient(#000 70%,transparent); }
+    .slide { background:linear-gradient(var(--tint),#0e0d14 70%); }
+    .slide.morn .art { padding:24px 20px 0; object-fit:contain; border-bottom:2px solid #000; }
+    .slide.morn .wrap { padding-top:24px; }
+    .slide .wrap { min-height:0; padding-top:4px; padding-bottom:84px; }
+    .ctrl { bottom:16px; }
+    main section { padding-top:52px; }
+    main h2 { font-size:30px; }
+    .grid, .grid.two, .studio { grid-template-columns:1fr; }
+    .studio { gap:24px; }
+    .biz { padding:28px 24px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn, .pic > img { transition:none; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img src="/assets/atticlab-mark.png" alt="AtticLab" width="1000" height="236" />
-    <p class="about">AtticLab is a small independent studio in South Korea. We make cheerful puzzle games and simple everyday apps for iPhone and Android.</p>
-  </header>
+<header class="top"><div class="wrap">
+  <a class="mark" href="/"><img src="/assets/atticlab-mark.png" alt="AtticLab" width="1000" height="236" /></a>
+  <nav>
+    <a href="#games"><span data-l="ko">게임</span><span data-l="en">Games</span></a>
+    <a href="#apps"><span data-l="ko">앱</span><span data-l="en">Apps</span></a>
+    <a href="#studio"><span data-l="ko">스튜디오 소개</span><span data-l="en">Studio</span></a>
+    <a href="#business"><span data-l="ko">비즈니스 문의</span><span data-l="en">Business</span></a>
+  </nav>
+  <div class="lang"><button type="button" data-set="ko" lang="ko" aria-label="한국어">KO</button><button type="button" data-set="en" lang="en" aria-label="English">EN</button></div>
+</div></header>
 
-  <main>
-  <h2 class="group">Games</h2>
-  <div class="apps">
-    <section class="card">
-      <img src="/assets/app-chupop.png" alt="" width="84" height="84" />
-      <h2>Chew Pop</h2>
-      <p>A one-minute candy match puzzle. Pop candies, chain specials, hit Fever Time and climb the weekly ranking.</p>
-      <a class="more" href="/chupop/">Learn more →</a>
-      <div class="tags" style="align-items:center">
-        <a href="https://apps.apple.com/app/id6835144592"><img src="/assets/appstore-badge.svg" alt="Download on the App Store" style="display:block;width:auto;height:40px;border-radius:0" /></a>
-        <span class="tag">Google Play · Coming soon</span>
+<div class="hero">
+  <div class="slides" id="slides">
+    <div class="slide">
+      <img class="art" src="/assets/home/hero.webp" alt="" width="1671" height="941" />
+      <div class="wrap">
+        <div class="state"><i></i><b><span data-l="ko">서비스 중</span><span data-l="en">Out now</span></b><span><span data-l="ko">1분 사탕 퍼즐</span><span data-l="en">One-minute candy puzzle</span></span></div>
+        <h1 class="title">CHEW<br>POP</h1>
+        <p data-l="ko">딱 1분, 사탕을 맞추고 콤보를 터뜨리세요. 전 세계 사람들과 이번 주 랭킹을 겨룹니다.</p>
+        <p data-l="en">You have one minute. Match candies, set off combos and climb this week's ranking with players around the world.</p>
+        <div class="row"><a class="btn" href="https://apps.apple.com/app/id6835144592"><span data-l="ko">App Store에서 받기</span><span data-l="en">Get it on the App Store</span></a><a class="btn line" href="/chupop/"><span data-l="ko">자세히 보기</span><span data-l="en">Learn more</span></a></div>
       </div>
-    </section>
-
-    <section class="card">
-      <img src="/assets/app-chudoku.png" alt="" width="84" height="84" />
-      <h2>Chudoku</h2>
-      <p>A sweet logic puzzle in a haunted candy castle. Find the hidden candies and share them with every little ghost.</p>
-      <a class="more" href="/chudoku/">Learn more →</a>
-      <div class="tags"><span class="tag">iOS · Coming soon</span><span class="tag">Google Play · Coming soon</span></div>
-    </section>
-
-    <section class="card">
-      <img src="/assets/app-chublock.png" alt="" width="84" height="84" />
-      <h2>ChuBlock Splash</h2>
-      <p>Satisfying bursts, big combos and a world that changes as you play. How high can you climb this week?</p>
-      <a class="more" href="/chublock/">Learn more →</a>
-      <div class="tags" style="align-items:center"><a href="https://apps.apple.com/app/id6839208271"><img src="/assets/appstore-badge.svg" alt="Download on the App Store" style="display:block;width:auto;height:40px;border-radius:0" /></a><a class="tag" href="https://play.google.com/store/apps/details?id=com.chublock.app">Google Play</a></div>
-    </section>
-
+    </div>
+    <div class="slide block">
+      <img class="art" src="/assets/home/hero_chublock.webp" alt="" width="1671" height="941" loading="lazy" />
+      <div class="wrap">
+        <div class="state"><i></i><b><span data-l="ko">서비스 중</span><span data-l="en">Out now</span></b><span><span data-l="ko">블록 퍼즐</span><span data-l="en">Block puzzle</span></span></div>
+        <h2 class="title">ChuBlock<br>Splash</h2>
+        <p data-l="ko">블록을 놓아 한 줄을 채우면 과일즙이 튀고 젤리가 출렁입니다. 계속 지우면 다음 테마가 열립니다.</p>
+        <p data-l="en">Fill a line and watch fruit splash and jelly wobble. Keep clearing to reach the next theme.</p>
+        <div class="row"><a class="btn" href="https://apps.apple.com/app/id6839208271"><span data-l="ko">App Store에서 받기</span><span data-l="en">Get it on the App Store</span></a><a class="btn" href="https://play.google.com/store/apps/details?id=com.chublock.app">Google Play</a></div>
+      </div>
+    </div>
+    <div class="slide">
+      <img class="art" src="/assets/home/hero_chudoku.webp" alt="" width="941" height="560" loading="lazy" />
+      <div class="wrap">
+        <div class="state"><i></i><b><span data-l="ko">출시 예정</span><span data-l="en">Coming soon</span></b><span><span data-l="ko">논리 퍼즐</span><span data-l="en">Logic puzzle</span></span></div>
+        <h2 class="title">CHU<br>DOKU</h2>
+        <p data-l="ko">유령이 사는 사탕 성에서 숨은 사탕을 찾아 꼬마 유령들에게 나눠 주세요.</p>
+        <p data-l="en">Find the hidden candies in a haunted castle and share them with every little ghost.</p>
+        <div class="row"><a class="btn" href="/chudoku/"><span data-l="ko">자세히 보기</span><span data-l="en">Learn more</span></a></div>
+      </div>
+    </div>
+    <div class="slide morn">
+      <img class="art" src="/assets/home/mornup.webp" alt="" width="1179" height="772" loading="lazy" />
+      <div class="wrap">
+        <div class="state"><i></i><b><span data-l="ko">서비스 중</span><span data-l="en">Out now</span></b><span><span data-l="ko">미션 알람</span><span data-l="en">Mission alarm</span></span></div>
+        <h2 class="title">MornUp</h2>
+        <p data-l="ko">미션을 끝내야 꺼지는 알람. 그래서 정말로 일어나게 됩니다.</p>
+        <p data-l="en">The alarm only stops when you finish the mission, so you actually get up.</p>
+        <div class="row"><a class="btn" href="https://apps.apple.com/app/id6842813325"><span data-l="ko">App Store에서 받기</span><span data-l="en">Get it on the App Store</span></a><a class="btn line" href="/mornup/"><span data-l="ko">자세히 보기</span><span data-l="en">Learn more</span></a></div>
+      </div>
+    </div>
   </div>
-
-  <h2 class="group">Apps</h2>
-  <div class="apps">
-    <section class="card">
-      <img src="/assets/app-mornup.png" alt="" width="84" height="84" />
-      <h2>MornUp</h2>
-      <p>A mission alarm. The alarm only stops when you finish the mission, so you actually get up.</p>
-      <div class="tags"><span class="tag">Coming soon</span></div>
-    </section>
-
-    <section class="card">
-      <img src="/assets/app-shuttimer.png" alt="" width="84" height="84" />
-      <h2>ShutTimer</h2>
-      <p>The alarm you can't sleep through.</p>
-      <div class="tags" style="align-items:center"><a href="https://apps.apple.com/app/id6761991860"><img src="/assets/appstore-badge.svg" alt="Download on the App Store" style="display:block;width:auto;height:40px;border-radius:0" /></a></div>
-    </section>
-  </div>
-
-  <h2 class="group">Business</h2>
-  <section class="contact">
-    <p>For partnerships, publishing, advertising or press, send us an email. Korean and English are both fine.</p>
-    <a class="btn" href="mailto:support@atticlab.app?subject=Business%20inquiry">Email us</a>
-  </section>
-  </main>
-
-  <footer>
-    <span>© 2027 AtticLab</span>
-    <a href="mailto:support@atticlab.app">support@atticlab.app</a>
-    <span>Privacy:</span> <a href="/chupop/privacy/">CHEW POP</a> <a href="/chudoku/privacy/">CHUDOKU</a> <a href="/chublock/privacy/">ChuBlock</a> <a href="/mornup/privacy/">MornUp</a> <a href="/privacy/">ShutTimer</a>
-  </footer>
+  <div class="ctrl"><div class="wrap">
+    <button class="dot" type="button" aria-label="CHEW POP" aria-current=true></button><button class="dot" type="button" aria-label="ChuBlock Splash"></button><button class="dot" type="button" aria-label="CHUDOKU"></button><button class="dot" type="button" aria-label="MornUp"></button>
+    <button class="arrow" type="button" data-step="-1" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M13 3 6 10l7 7"/></svg></button><button class="arrow" type="button" data-step="1" aria-label="Next"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button>
+  </div></div>
 </div>
+
+<main class="wrap">
+  <section id="games">
+    <h2><span data-l="ko">게임</span><span data-l="en">Games</span></h2>
+    <div class="grid">
+      <article class="card">
+        <a class="pic" href="/chupop/"><img src="/assets/home/chupop.webp" alt="CHEW POP" width="1024" height="500" /></a>
+        <div class="txt">
+          <h3>CHEW POP<small data-l="ko">츄팝</small></h3>
+          <p data-l="ko">1분 한 판 사탕 매치 퍼즐. 특수 사탕을 섞고 피버 타임을 터뜨리세요.</p>
+          <p data-l="en">A one-minute candy match puzzle. Mix special candies and set off Fever Time.</p>
+          <div class="row"><a class="chip" href="https://apps.apple.com/app/id6835144592">App Store</a><span class="chip">Google Play · <span data-l="ko">출시 예정</span><span data-l="en">Coming soon</span></span></div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="pic" href="/chublock/"><img src="/assets/home/chublock.webp" alt="ChuBlock Splash" width="1024" height="500" /></a>
+        <div class="txt">
+          <h3>ChuBlock Splash<small data-l="ko">츄블럭 스플래시</small></h3>
+          <p data-l="ko">블록을 놓을 때마다 과일즙이 튀고 얼음이 부서지는 블록 퍼즐. 줄을 지우면 세상이 바뀝니다.</p>
+          <p data-l="en">A block puzzle where fruit splashes and ice shatters. Keep clearing lines and the world changes.</p>
+          <div class="row"><a class="chip" href="https://apps.apple.com/app/id6839208271">App Store</a><a class="chip" href="https://play.google.com/store/apps/details?id=com.chublock.app">Google Play</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="pic" href="/chudoku/"><img src="/assets/home/chudoku.webp" alt="CHUDOKU" width="1024" height="500" /></a>
+        <div class="txt">
+          <h3>CHUDOKU<small data-l="ko">츄도쿠</small></h3>
+          <p data-l="ko">유령이 사는 사탕 성의 논리 퍼즐. 숨은 사탕을 찾아 꼬마 유령들에게 나눠 주세요.</p>
+          <p data-l="en">A logic puzzle in a haunted candy castle. Find the hidden candies and share them with the little ghosts.</p>
+          <div class="row"><span class="chip">App Store · Google Play · <span data-l="ko">출시 예정</span><span data-l="en">Coming soon</span></span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="apps">
+    <h2><span data-l="ko">앱</span><span data-l="en">Apps</span></h2>
+    <div class="grid two">
+      <article class="card">
+        <a class="pic morn" href="/mornup/" aria-label="MornUp"><img src="/assets/home/mornup.webp" alt="" loading="lazy" width="1179" height="772" /></a>
+        <div class="txt">
+          <h3>MornUp<small data-l="ko">모른업</small></h3>
+          <p data-l="ko">미션을 끝내야 꺼지는 알람. 그래서 정말로 일어나게 됩니다.</p>
+          <p data-l="en">The alarm only stops when you finish the mission, so you actually get up.</p>
+          <div class="row"><a class="chip" href="https://apps.apple.com/app/id6842813325">App Store</a><span class="chip">Google Play · <span data-l="ko">출시 예정</span><span data-l="en">Coming soon</span></span></div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="pic shut" href="https://apps.apple.com/app/id6761991860" aria-label="ShutTimer"><img src="/assets/home/shuttimer.webp" alt="" loading="lazy" width="760" height="760" /></a>
+        <div class="txt">
+          <h3>ShutTimer</h3>
+          <p data-l="ko">알람을 끄면 미리 정해 둔 루틴이 바로 시작되는 알람 타이머.</p>
+          <p data-l="en">An alarm and timer that starts your routine the moment you turn the alarm off.</p>
+          <div class="row"><a class="chip" href="https://apps.apple.com/app/id6761991860">App Store</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="studio" class="studio">
+    <div>
+      <h2><span data-l="ko">스튜디오 소개</span><span data-l="en">Studio</span></h2>
+      <p data-l="ko">AtticLab은 한국의 작은 독립 스튜디오입니다.</p>
+      <p data-l="ko">누구나 바로 시작할 수 있는 밝은 퍼즐 게임과 매일 쓰는 간단한 앱을 만듭니다.</p>
+      <p data-l="en">AtticLab is a small independent studio in South Korea.</p>
+      <p data-l="en">We make cheerful puzzle games anyone can pick up, and simple apps for every day.</p>
+    </div>
+    <img src="/assets/home/studio.webp" alt="" loading="lazy" width="941" height="588" />
+  </section>
+
+  <div class="biz" id="business">
+    <div>
+      <h2><span data-l="ko">비즈니스 문의</span><span data-l="en">Business</span></h2>
+      <p data-l="ko">제휴, 퍼블리싱, 광고, 취재 문의는 메일로 보내 주세요.</p>
+      <p data-l="en">For partnerships, publishing, advertising or press, send us an email.</p>
+    </div>
+    <a class="btn" href="mailto:support@atticlab.app?subject=Business%20inquiry">support@atticlab.app</a>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2027 AtticLab</span>
+  <span data-l="ko">개인정보처리방침:</span><span data-l="en">Privacy:</span>
+  <a href="/chupop/privacy/">CHEW POP</a> <a href="/chudoku/privacy/">CHUDOKU</a> <a href="/chublock/privacy/">ChuBlock</a> <a href="/mornup/privacy/">MornUp</a> <a href="/privacy/">ShutTimer</a>
+</div></footer>
+<script>
+  document.querySelectorAll('[data-set]').forEach(function(b){b.onclick=function(){
+    document.documentElement.lang=b.dataset.set;try{localStorage.setItem('al_lang',b.dataset.set)}catch(e){}}});
+</script>
+<script>
+  // 슬라이더: 밀기 = 브라우저 기본 스크롤 스냅 · 6초마다 다음 장 · 올려놓으면 쉼 · 직접 넘기면 자동 넘김 끝
+  (function(){
+    var box=document.getElementById('slides'),hero=box.parentNode,dots=hero.querySelectorAll('.dot'),n=dots.length,rest=false;
+    var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function at(){return Math.round(box.scrollLeft/box.clientWidth)}
+    function go(i){box.scrollTo({left:((i+n)%n)*box.clientWidth,behavior:still?'auto':'smooth'})}
+    box.addEventListener('scroll',function(){var k=at();dots.forEach(function(d,i){d.setAttribute('aria-current',i===k)})},{passive:true});
+    var timer=still?0:setInterval(function(){if(!rest&&!document.hidden)go(at()+1)},6000);
+    function stop(){clearInterval(timer)}
+    dots.forEach(function(d,i){d.onclick=function(){stop();go(i)}});
+    hero.querySelectorAll('.arrow').forEach(function(b){b.onclick=function(){stop();go(at()+Number(b.dataset.step))}});
+    box.addEventListener('pointerdown',stop);box.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stop()},{passive:true});
+    hero.addEventListener('mouseenter',function(){rest=true});hero.addEventListener('mouseleave',function(){rest=false});
+    hero.addEventListener('focusin',function(){rest=true});hero.addEventListener('focusout',function(){rest=false});
+  })();
+</script>
 <script src="/assets/hit.js" defer></script>
 </body>
 </html>
