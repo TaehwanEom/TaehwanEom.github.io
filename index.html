@@ -27,7 +27,7 @@
   :root { --bg:#0e0d14; --panel:#191722; --line:#2c2938; --ink:#fff; --soft:#b9b5c6; --pop:#ffd23f; --font:'Archivo','Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; scroll-padding-top:84px; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-weight:500; line-height:1.6; word-break:keep-all; -webkit-font-smoothing:antialiased; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; font-weight:500; line-height:1.6; word-break:keep-all; -webkit-font-smoothing:antialiased; }
   html[lang=ko] [data-l=en], html[lang=en] [data-l=ko] { display:none; }
   a { color:inherit; }
   :focus-visible { outline:3px solid var(--pop); outline-offset:3px; }
@@ -61,7 +61,7 @@
   .ctrl .arrow { width:44px; height:44px; border-radius:8px; background:#0e0d14b3; color:#fff; display:grid; place-items:center; }
   .ctrl .arrow[data-step='-1'] { margin-left:auto; }
   .ctrl .arrow:hover { background:var(--pop); color:#16130a; }
-  .hero .art { position:absolute; inset:0 0 0 auto; width:min(1120px,72vw); height:100%; object-fit:cover; object-position:58% 40%;
+  .hero .art { position:absolute; inset:0 max(0px,calc(50% - 720px)) 0 auto; width:min(1037px,72vw); height:100%; object-fit:cover; object-position:58% 40%;
     -webkit-mask:linear-gradient(90deg,transparent,#000 42%,#000 86%,transparent),linear-gradient(#000 80%,transparent); -webkit-mask-composite:source-in;
     mask:linear-gradient(90deg,transparent,#000 42%,#000 86%,transparent),linear-gradient(#000 80%,transparent); mask-composite:intersect; }
   .slide .wrap { position:relative; min-height:620px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding-top:40px; padding-bottom:88px; }
@@ -293,16 +293,24 @@
 </script>
 <script>
   // 슬라이더: 밀기 = 브라우저 기본 스크롤 스냅 · 6초마다 다음 장 · 올려놓으면 쉼 · 직접 넘기면 자동 넘김 끝
+  // 끝없이 한 방향: [4번 사본][1][2][3][4][1번 사본] · 사본에 멈추면 같은 그림의 진짜 자리로 소리 없이 옮김
   (function(){
-    var box=document.getElementById('slides'),hero=box.parentNode,dots=hero.querySelectorAll('.dot'),n=dots.length,rest=false;
+    var box=document.getElementById('slides'),hero=box.parentNode,dots=hero.querySelectorAll('.dot'),n=dots.length,rest=false,idle;
     var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function copy(el){var c=el.cloneNode(true);c.inert=true;c.setAttribute('aria-hidden','true');
+      c.querySelectorAll('img').forEach(function(m){m.loading='eager'});return c}
+    var first=copy(box.children[0]),last=copy(box.children[n-1]);
+    box.append(first);box.prepend(last);box.scrollLeft=box.clientWidth;
     function at(){return Math.round(box.scrollLeft/box.clientWidth)}
-    function go(i){box.scrollTo({left:((i+n)%n)*box.clientWidth,behavior:still?'auto':'smooth'})}
-    box.addEventListener('scroll',function(){var k=at();dots.forEach(function(d,i){d.setAttribute('aria-current',i===k)})},{passive:true});
-    var timer=still?0:setInterval(function(){if(!rest&&!document.hidden)go(at()+1)},6000);
+    function home(){var k=at(),w=box.clientWidth;if(k<1)box.scrollLeft+=n*w;else if(k>n)box.scrollLeft-=n*w}
+    function go(i){box.scrollTo({left:i*box.clientWidth,behavior:still?'auto':'smooth'})}
+    function step(d){home();go(at()+d)}
+    box.addEventListener('scroll',function(){var k=(at()-1+n)%n;dots.forEach(function(d,i){d.setAttribute('aria-current',i===k)});
+      clearTimeout(idle);idle=setTimeout(home,150)},{passive:true});
+    var timer=still?0:setInterval(function(){if(!rest&&!document.hidden)step(1)},6000);
     function stop(){clearInterval(timer)}
-    dots.forEach(function(d,i){d.onclick=function(){stop();go(i)}});
-    hero.querySelectorAll('.arrow').forEach(function(b){b.onclick=function(){stop();go(at()+Number(b.dataset.step))}});
+    dots.forEach(function(d,i){d.onclick=function(){stop();home();go(i+1)}});
+    hero.querySelectorAll('.arrow').forEach(function(b){b.onclick=function(){stop();step(Number(b.dataset.step))}});
     box.addEventListener('pointerdown',stop);box.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stop()},{passive:true});
     hero.addEventListener('mouseenter',function(){rest=true});hero.addEventListener('mouseleave',function(){rest=false});
     hero.addEventListener('focusin',function(){rest=true});hero.addEventListener('focusout',function(){rest=false});
