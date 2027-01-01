@@ -40,6 +40,7 @@
   .top nav { display:flex; gap:36px; }
   .top nav a { text-decoration:none; font-weight:700; font-size:16px; }
   .top nav a:hover { color:var(--pop); }
+  .menu-toggle { display:none; }
   .lang { display:flex; gap:4px; padding-left:24px; border-left:1px solid var(--line); }
   .lang button { all:unset; cursor:pointer; padding:10px 9px; font-size:14px; font-weight:700; color:#8c879c; }
   .lang button:focus-visible { outline:3px solid var(--pop); }
@@ -50,7 +51,7 @@
   .slides::-webkit-scrollbar { display:none; }
   .slide { --tint:#1d1145; position:relative; flex:0 0 100%; overflow:hidden; scroll-snap-align:start; scroll-snap-stop:always; background:linear-gradient(100deg,#0e0d14 20%,var(--tint) 75%,#0e0d14); }
   .slide.block { --tint:#4a1216; }
-  .slide.morn { background:#fff; color:#000; }
+  .slide.morn { --tint:#433358; }
   .ctrl { position:absolute; left:0; right:0; bottom:22px; pointer-events:none; }
   .ctrl .wrap { display:flex; align-items:center; gap:10px; min-height:0 !important; flex-direction:row !important; padding-top:0 !important; padding-bottom:0 !important; }
   .ctrl button { all:unset; pointer-events:auto; cursor:pointer; box-sizing:border-box; }
@@ -74,20 +75,17 @@
   .row { display:flex; flex-wrap:wrap; gap:12px; }
   .btn { display:inline-block; padding:14px 24px; border-radius:8px; background:var(--pop); color:#16130a; font-weight:700; text-decoration:none; transition:transform .15s; }
   .btn.line { background:#0e0d14a6; color:#fff; box-shadow:inset 0 0 0 2px #ffffff59; }
-  .slide.morn .art { object-fit:contain; object-position:50% 100%; -webkit-mask:none; mask:none; }
-  .slide.morn p { color:#333; text-shadow:none; }
-  .slide.morn .state, .slide.morn .state b { color:#000; }
-  .slide.morn .state i { background:#000; }
-  .slide.morn .btn { background:#000; color:#fff; }
-  .slide.morn .btn.line { background:#fff; color:#000; box-shadow:inset 0 0 0 2px #000; }
+  .slide.morn .art { object-fit:contain; object-position:50% 100%; filter:invert(1); mix-blend-mode:screen; }
+  .slide .row { max-width:100%; }
   .btn:hover { transform:translateY(-2px); }
 
   main section { padding:64px 0 0; }
   main h2 { display:flex; align-items:center; gap:14px; margin:0 0 26px; font-size:36px; font-weight:900; line-height:1.2; }
   html[lang=en] main h2 { font-style:italic; text-transform:uppercase; }
   main h2::before { content:""; width:20px; height:28px; border:5px solid var(--pop); transform:skewX(-22deg); margin-left:6px; }
-  .grid { display:grid; gap:24px; grid-template-columns:repeat(3,1fr); }
-  .grid.two { grid-template-columns:repeat(2,1fr); }
+  .grid, .lower { display:grid; gap:24px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #apps { grid-column:span 2; }
+  .grid.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .card { display:flex; flex-direction:column; overflow:hidden; border-radius:14px; background:var(--panel); }
   .pic { display:block; position:relative; overflow:hidden; aspect-ratio:1024/500; background:#000; }
   .pic > img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s; }
@@ -98,7 +96,7 @@
   .pic.shut > img { object-position:50% 12%; }
   .txt { flex:1; display:flex; flex-direction:column; align-items:flex-start; padding:22px 24px 24px; }
   h3 { margin:0; font-size:24px; font-style:italic; font-weight:900; line-height:1.2; }
-  h3 small { font-size:15px; font-style:normal; font-weight:700; color:var(--soft); margin-left:6px; }
+  h3 small { white-space:nowrap; font-size:15px; font-style:normal; font-weight:700; color:var(--soft); margin-left:6px; }
   .txt p { margin:8px 0 18px; color:var(--soft); }
   .txt .row { margin-top:auto; gap:8px; }
   .chip { padding:8px 14px; border-radius:7px; font-size:14px; font-weight:700; text-decoration:none; background:#fff; color:#16131f; }
@@ -106,38 +104,82 @@
   span.chip { background:none; color:#a7a2b6; box-shadow:inset 0 0 0 1px #474256; }
   span.chip:hover { background:none; }
 
-  .studio { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:56px; }
-  .studio p { margin:0 0 16px; font-size:19px; color:var(--soft); max-width:500px; }
-  .studio img { display:block; width:100%; height:auto; border-radius:14px; }
-  .biz { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px 40px; margin-top:64px; padding:36px 40px; border-radius:14px; background:var(--pop); color:#16130a; }
+  .studio { display:flex; flex-direction:column; }
+  .studio-body { flex:1; display:flex; flex-direction:column; justify-content:center; padding:26px; border:1px solid var(--line); border-radius:14px; }
+  .studio-body p { margin:16px 0 0; color:var(--soft); }
+  .studio-body strong { color:var(--ink); }
+  .studio-mark { width:62%; height:auto; filter:invert(1); mix-blend-mode:screen; }
+  .products { display:flex; gap:4%; margin-top:24px; }
+  .products img { width:16.8%; height:auto; border-radius:22%; }
+  .biz { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px 32px; margin-top:56px; padding:28px 32px; border-radius:14px; background:var(--panel); }
   main .biz h2 { margin:0 0 4px; font-size:28px; }
   main .biz h2::before { display:none; }
-  .biz p { margin:0; }
-  .biz .btn { background:#16130a; color:#fff; }
+  .biz p { margin:0; color:var(--soft); }
+  .biz .btn { background:none; color:var(--pop); border:1px solid #766337; }
 
   footer { margin-top:72px; border-top:1px solid var(--line); padding:28px 0 44px; font-size:14px; color:var(--soft); }
   footer .wrap { display:flex; flex-wrap:wrap; gap:10px 22px; }
   footer a { text-underline-offset:3px; }
 
-  @media (max-width:960px) { .grid { grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:761px) and (max-width:1120px) {
+    .hero .art { width:63%; object-position:52% 40%; mask-image:linear-gradient(90deg,transparent,#000 35%,#000 92%,transparent),linear-gradient(#000 80%,transparent); }
+    .slide .wrap { min-height:clamp(520px,56vw,620px); }
+    .slide p { max-width:39vw; font-size:17px; }
+    .slide .btn { padding:13px 15px; font-size:15px; }
+    .grid, .lower { gap:16px; }
+    .txt, .studio-body { padding:18px 16px; }
+    h3 { font-size:21px; }
+    h3 small { display:block; margin:5px 0 0; }
+    .chip { padding:8px 10px; font-size:13px; }
+    .txt p, .studio-body p { font-size:15px; }
+    main h2 { font-size:28px; }
+  }
   @media (max-width:760px) {
     .wrap { padding:0 20px; }
-    .top .wrap { height:64px; }
-    .top nav { display:none; }
-    .mark img { height:34px; }
-    .lang { border:0; padding:0; }
-    .hero .art { position:static; display:block; width:100%; height:auto; aspect-ratio:4/3; object-position:60% 40%;
+    .top .wrap { height:64px; gap:8px; }
+    .menu-toggle { display:grid; place-items:center; width:44px; height:44px; margin-right:-8px; padding:0; border:0; background:none; color:var(--ink); cursor:pointer; }
+    .menu-toggle span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .menu-toggle[aria-expanded=false] .close, .menu-toggle[aria-expanded=true] .open { display:none; }
+    .menu-toggle[aria-expanded=true] { color:var(--pop); }
+    .top nav { display:none; position:absolute; inset:100% 0 auto; max-height:calc(100vh - 64px); overflow-y:auto; background:var(--bg); border-bottom:1px solid var(--line); padding:0 20px 10px; }
+    .menu-toggle[aria-expanded=true] + nav { display:block; }
+    .top nav a { display:block; padding:12px 0; border-top:1px solid var(--line); outline-offset:-3px; }
+    .mark { order:-2; min-width:0; }
+    .mark img { width:144px; max-width:100%; height:auto; }
+    .lang { order:-1; border:0; padding:0; }
+    .hero .art { position:static; display:block; width:100%; height:min(70vw,320px); object-position:60% 40%;
       -webkit-mask:linear-gradient(#000 70%,transparent); mask:linear-gradient(#000 70%,transparent); }
     .slide { background:linear-gradient(var(--tint),#0e0d14 70%); }
-    .slide.morn .art { padding:24px 20px 0; object-fit:contain; border-bottom:2px solid #000; }
-    .slide.morn .wrap { padding-top:24px; }
+    .slide.morn .art { padding-top:20px; }
+    .slide p { max-width:100%; font-size:17px; margin-bottom:22px; }
+    .slide .row { gap:8px; }
+    .slide .btn { padding:12px clamp(10px,3.4vw,22px); font-size:15px; }
     .slide .wrap { min-height:0; padding-top:4px; padding-bottom:84px; }
     .ctrl { bottom:16px; }
     main section { padding-top:52px; }
     main h2 { font-size:30px; }
-    .grid, .grid.two, .studio { grid-template-columns:1fr; }
-    .studio { gap:24px; }
-    .biz { padding:28px 24px; }
+    .grid, .grid.two, .lower { grid-template-columns:1fr; }
+    .lower { gap:0; }
+    #apps { grid-column:auto; }
+    .studio-mark { max-width:210px; }
+    .products { max-width:310px; }
+    .biz { padding:24px 20px; }
+    .biz .btn { max-width:100%; padding:12px 14px; overflow-wrap:anywhere; }
+  }
+  @media (min-width:580px) and (max-width:760px) {
+    .card { flex-direction:row; }
+    .pic { width:42%; aspect-ratio:auto; }
+    .txt { padding:18px; }
+    h3 { font-size:21px; }
+    h3 small { display:block; margin:5px 0 0; }
+    .chip { padding:8px 10px; font-size:13px; }
+  }
+  @media (max-width:389px) {
+    .slide .btn { padding:12px 10px; font-size:14px; }
+    .txt { padding:18px 16px; }
+    .chip { padding:8px 10px; font-size:13px; }
+    .ctrl .wrap { gap:7px; }
+    .ctrl .dot { width:27px; }
   }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn, .pic > img { transition:none; } }
 </style>
@@ -145,7 +187,13 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="mark" href="/"><img src="/assets/atticlab-mark.png" alt="AtticLab" width="1000" height="236" /></a>
-  <nav>
+  <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false">
+    <span data-l="ko">메뉴</span><span data-l="en">Menu</span>
+    <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path class="open" d="M2 5h20M2 12h20M2 19h20"/><path class="close" d="M4 4l16 16M20 4L4 20"/>
+    </svg>
+  </button>
+  <nav id="main-nav">
     <a href="#games"><span data-l="ko">게임</span><span data-l="en">Games</span></a>
     <a href="#apps"><span data-l="ko">앱</span><span data-l="en">Apps</span></a>
     <a href="#studio"><span data-l="ko">스튜디오 소개</span><span data-l="en">Studio</span></a>
@@ -153,6 +201,24 @@
   </nav>
   <div class="lang"><button type="button" data-set="ko" lang="ko" aria-label="한국어">KO</button><button type="button" data-set="en" lang="en" aria-label="English">EN</button></div>
 </div></header>
+<script>
+  (function(){
+    var toggle=document.querySelector('.menu-toggle'),nav=document.getElementById('main-nav');
+    function open(){return toggle.getAttribute('aria-expanded')==='true'}
+    function close(){toggle.setAttribute('aria-expanded','false')}
+    toggle.onclick=function(){toggle.setAttribute('aria-expanded',String(!open()))};
+    document.addEventListener('click',function(e){
+      if(open()&&!toggle.contains(e.target)&&(!nav.contains(e.target)||e.target.closest('a')))close();
+    });
+    document.addEventListener('focusin',function(e){
+      if(open()&&!toggle.contains(e.target)&&!nav.contains(e.target))close();
+    });
+    document.addEventListener('keydown',function(e){
+      if(open()&&e.key==='Escape'){close();toggle.focus()}
+    });
+    matchMedia('(max-width:760px)').addEventListener('change',close);
+  })();
+</script>
 
 <div class="hero">
   <div class="slides" id="slides">
@@ -208,7 +274,7 @@
     <h2><span data-l="ko">게임</span><span data-l="en">Games</span></h2>
     <div class="grid">
       <article class="card">
-        <a class="pic" href="/chupop/"><img src="/assets/home/chupop.webp" alt="CHEW POP" width="1024" height="500" /></a>
+        <a class="pic" href="/chupop/"><img src="/assets/home/play-chupop.webp" alt="CHEW POP" width="1024" height="500" /></a>
         <div class="txt">
           <h3>CHEW POP<small data-l="ko">츄팝</small></h3>
           <p data-l="ko">1분 한 판 사탕 매치 퍼즐. 특수 사탕을 섞고 피버 타임을 터뜨리세요.</p>
@@ -217,7 +283,7 @@
         </div>
       </article>
       <article class="card">
-        <a class="pic" href="/chublock/"><img src="/assets/home/chublock.webp" alt="ChuBlock Splash" width="1024" height="500" /></a>
+        <a class="pic" href="/chublock/"><img src="/assets/home/play-chublock.webp" alt="ChuBlock Splash" width="1024" height="500" /></a>
         <div class="txt">
           <h3>ChuBlock Splash<small data-l="ko">츄블럭 스플래시</small></h3>
           <p data-l="ko">블록을 놓을 때마다 과일즙이 튀고 얼음이 부서지는 블록 퍼즐. 줄을 지우면 세상이 바뀝니다.</p>
@@ -226,7 +292,7 @@
         </div>
       </article>
       <article class="card">
-        <a class="pic" href="/chudoku/"><img src="/assets/home/chudoku.webp" alt="CHUDOKU" width="1024" height="500" /></a>
+        <a class="pic" href="/chudoku/"><img src="/assets/home/play-chudoku.webp" alt="CHUDOKU" width="1024" height="500" /></a>
         <div class="txt">
           <h3>CHUDOKU<small data-l="ko">츄도쿠</small></h3>
           <p data-l="ko">유령이 사는 사탕 성의 논리 퍼즐. 숨은 사탕을 찾아 꼬마 유령들에게 나눠 주세요.</p>
@@ -237,6 +303,7 @@
     </div>
   </section>
 
+  <div class="lower">
   <section id="apps">
     <h2><span data-l="ko">앱</span><span data-l="en">Apps</span></h2>
     <div class="grid two">
@@ -262,15 +329,21 @@
   </section>
 
   <section id="studio" class="studio">
-    <div>
-      <h2><span data-l="ko">스튜디오 소개</span><span data-l="en">Studio</span></h2>
-      <p data-l="ko">AtticLab은 한국의 작은 독립 스튜디오입니다.</p>
-      <p data-l="ko">누구나 바로 시작할 수 있는 밝은 퍼즐 게임과 매일 쓰는 간단한 앱을 만듭니다.</p>
-      <p data-l="en">AtticLab is a small independent studio in South Korea.</p>
-      <p data-l="en">We make cheerful puzzle games anyone can pick up, and simple apps for every day.</p>
+    <h2><span data-l="ko">스튜디오 소개</span><span data-l="en">Studio</span></h2>
+    <div class="studio-body">
+      <img class="studio-mark" src="/assets/atticlab-mark.png" alt="AtticLab" width="1000" height="236" loading="lazy" />
+      <p data-l="ko">한국의 독립 스튜디오 AtticLab입니다. 짧은 휴식에 즐기는 <strong>퍼즐 게임</strong>과 아침을 여는 <strong>알람 앱</strong>을 만듭니다.</p>
+      <p data-l="en">We’re an independent studio in South Korea making <strong>puzzle games</strong> for short breaks and <strong>alarm apps</strong> to start your day.</p>
+      <div class="products" aria-hidden="true">
+        <img src="/assets/app-chupop.png" alt="" loading="lazy" width="240" height="240" />
+        <img src="/assets/app-chublock.png" alt="" loading="lazy" width="240" height="240" />
+        <img src="/assets/app-chudoku.png" alt="" loading="lazy" width="240" height="240" />
+        <img src="/assets/app-mornup.png" alt="" loading="lazy" width="240" height="240" />
+        <img src="/assets/app-shuttimer.png" alt="" loading="lazy" width="240" height="240" />
+      </div>
     </div>
-    <img src="/assets/home/studio.webp" alt="" loading="lazy" width="941" height="588" />
   </section>
+  </div>
 
   <div class="biz" id="business">
     <div>
