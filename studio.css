@@ -1,0 +1,74 @@
+.slide.chew{background:linear-gradient(0deg,#0e0d14 0%,transparent 24%),linear-gradient(90deg,#150c23 0%,#260c41ed 22%,#36095196 43%,#35083916 78%),url(./chupop/art/bg15.jpg) center 28%/cover}
+.chew .wrap{pointer-events:none}
+.chew .row{pointer-events:auto}
+.chew .state{font-size:clamp(17px,1.55vw,22px)}
+.chew .title{font-size:clamp(72px,9vw,126px);letter-spacing:-.045em;line-height:.87;margin:22px 0;text-shadow:0 .04em #ac65e4,0 .085em #401069,0 .1em .22em #451555}
+.chew .title span{color:#ffde44;text-shadow:0 .04em #f17c15,0 .085em #761859,0 .1em .22em #44114b}
+.chew p{font-size:clamp(22px,2.2vw,32px);letter-spacing:-.04em;font-weight:900;color:white;margin-bottom:24px}
+.chew-art{position:absolute;top:0;bottom:0;right:max(0px,calc(50% - 690px));width:min(62%,860px)}
+.chew-art>img{position:absolute;filter:drop-shadow(0 10px 12px #40105e80);pointer-events:none}
+.g15{width:45%;left:9%;top:15%;transform:rotate(-10deg)}
+.g28{width:25%;left:0;bottom:9%;transform:rotate(6deg)}
+.candy0{width:9%;left:4%;top:15%;transform:rotate(-18deg)}
+.candy1{width:8%;left:42%;top:6%;transform:rotate(20deg)}
+.candy2{width:13%;left:32%;bottom:8%;transform:rotate(-23deg)}
+.candy3{width:11%;right:0;top:18%;transform:rotate(25deg)}
+.candy4{width:14%;right:-4%;bottom:17%;transform:rotate(-15deg)}
+.chew-phone{position:absolute;right:12%;top:5%;height:84%;padding:clamp(4px,.5vw,8px);border-radius:13% / 6.8%;background:#0a0614;box-shadow:0 0 0 1px #544965,0 0 0 2px #ffe5ff,0 0 0 3px #372343,0 16px 40px #301039b0}
+.chew-phone video{display:block;height:100%;width:auto;aspect-ratio:590/1200;object-fit:contain;border-radius:11% / 5.4%}
+.loop-toggle{position:absolute;right:calc(100% + 12px);bottom:0;width:42px;height:42px;border-radius:50%;background:#170b29cf;color:white;border:1px solid #ffffff88;cursor:pointer;display:grid;place-items:center}
+.loop-toggle:before{content:"";border:7px solid transparent;border-right:0;border-left:12px solid currentColor;margin-left:3px}
+.loop-toggle.playing:before{border:0;border-inline:4px solid currentColor;width:5px;height:14px;margin:0;box-sizing:content-box}
+.loop-toggle>span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.loop-toggle.playing .resume,.loop-toggle:not(.playing) .pause{display:none}
+@media(min-width:761px) and (max-width:1100px){
+  .chew-phone{right:6%;height:min(81%,44vw);top:8%}
+  .candy3,.candy4{display:none}
+  .g15{left:7%;width:46%}
+  .g28{left:5%;width:28%;bottom:16%}
+}
+@media(max-width:760px){
+  .slide.chew{background:linear-gradient(transparent 0%,#350e551c 31%,#180c2c 58%,#0e0d14 90%),url(./chupop/art/bg15.jpg) center top/cover}
+  .chew-art{position:relative;margin:auto;right:0;width:min(100%,500px);height:min(89vw,410px)}
+  .chew-phone{right:7%;height:87%;top:6%}
+  .g15{width:50%;left:1%;top:12%}
+  .g28{width:31%;left:4%;bottom:4%}
+  .candy3,.candy4{display:none}
+  .candy0{top:6%}
+  .candy1{top:5%;left:39%}
+  .candy2{bottom:24%;left:34%}
+  .chew .title br{display:none}
+  .chew .title{font-size:clamp(43px,13vw,66px);margin:12px 0 14px}
+  .chew .state{font-size:16px}
+  .chew p{font-size:22px;margin-bottom:16px}
+  .loop-toggle{right:calc(100% + 8px);bottom:1%}
+}
+@media(max-width:760px){
+  .chew .title span{margin-left:.12em}
+  .chew .title{font-size:clamp(42px,12.6vw,66px)}
+  .chew .row{gap:8px}
+}
+@media(max-width:389px){
+  .chew-art{height:84vw}
+  .chew .title{margin-block:9px 12px}
+  .chew p{font-size:20px;margin-bottom:12px}
+}
+@media(max-width:389px){.candy2{width:10%;bottom:26%;left:37%}}
+.products{align-items:center}
+.pic.shut>img{object-fit:contain;object-position:center}
+.pic.chew-card{display:flex;align-items:center;justify-content:center;gap:2%;background:radial-gradient(ellipse,#7a219639,#360652ad),url(./chupop/art/bg15.jpg) center 34% / cover}
+.pic.chew-card>img{width:51%;height:90%;object-fit:contain;filter:drop-shadow(0 4px 5px #370147)}
+.pic.chew-card>img+img{width:37%;max-width:160px}
+@media(max-width:760px){
+  .g15{width:min(46%,181px);left:4%;top:14%}
+  .g28{width:min(31%,140px);left:6%}
+  .hero .art{object-fit:contain;object-position:center}
+  .pic.chew-card>img+img{max-width:133px}
+}
+@media(min-width:761px) and (max-width:980px){
+  .hero .art{object-fit:contain}
+}
+@media(min-width:580px) and (max-width:760px){
+  .pic>img{object-fit:contain}
+  .pic{background:#110f19}
+}

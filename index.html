@@ -12,17 +12,17 @@
 <meta property="og:description" content="AtticLab is a small independent studio in South Korea. Games: CHEW POP, CHUDOKU and ChuBlock Splash. Apps: MornUp and ShutTimer." />
 <meta property="og:url" content="https://atticlab.app/" />
 <meta property="og:image" content="https://atticlab.app/assets/og-home.png" />
-<link rel="icon" href="/assets/favicon.png" />
+<link rel="icon" href="./assets/favicon.png" />
 <script>
   // 언어: 고른 것 → 없으면 브라우저 언어(한국어만 한국어, 나머지 영어)
-  (function(){var l;try{l=localStorage.getItem('al_lang')}catch(e){}
+  (function(){var l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('al_lang')}catch(e){}
     if(l!=='ko'&&l!=='en')l=/^ko/i.test(navigator.language||'')?'ko':'en';
     document.documentElement.lang=l})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;1,900&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet" />
-<link rel="preload" as="image" href="/assets/home/hero.webp" />
+<link rel="preload" as="image" href="./chupop/art/bg15.jpg" />
 <style>
   :root { --bg:#0e0d14; --panel:#191722; --line:#2c2938; --ink:#fff; --soft:#b9b5c6; --pop:#ffd23f; --font:'Archivo','Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif; }
   * { box-sizing:border-box; }
@@ -183,10 +183,11 @@
   }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn, .pic > img { transition:none; } }
 </style>
+<link rel="stylesheet" href="./studio.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="mark" href="/"><img src="/assets/atticlab-mark.png" alt="AtticLab" width="1000" height="236" /></a>
+  <a class="mark" href="./"><img src="./assets/atticlab-mark.png" alt="AtticLab" width="1000" height="236" /></a>
   <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false">
     <span data-l="ko">메뉴</span><span data-l="en">Menu</span>
     <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -222,44 +223,48 @@
 
 <div class="hero">
   <div class="slides" id="slides">
-    <div class="slide">
-      <img class="art" src="/assets/home/hero.webp" alt="" width="1671" height="941" />
+    <div class="slide chew">
+      <div class="chew-art"><img class="candy0" src="./chupop/art/candy0.png" alt=""><img class="candy1" src="./chupop/art/candy1.png" alt=""><img class="candy2" src="./chupop/art/candy2.png" alt=""><img class="candy3" src="./chupop/art/candy3.png" alt=""><img class="candy4" src="./chupop/art/candy4.png" alt=""><img class="g15" src="./chupop/art/g15.png" alt=""><img class="g28" src="./chupop/art/g28.png" alt=""><div class="chew-phone"><video width="590" height="1200" muted playsinline loop preload="none" poster="./chupop/art/run.jpg" src="./chupop/art/run.mp4" aria-label="CHEW POP"></video>
+<button class="loop-toggle" type="button">
+  <span class="resume"><span data-l="ko">미리보기 재생</span><span data-l="en">Play preview</span></span>
+  <span class="pause"><span data-l="ko">미리보기 일시 정지</span><span data-l="en">Pause preview</span></span>
+</button></div></div>
       <div class="wrap">
-        <div class="state"><i></i><b><span data-l="ko">서비스 중</span><span data-l="en">Out now</span></b><span><span data-l="ko">1분 사탕 퍼즐</span><span data-l="en">One-minute candy puzzle</span></span></div>
-        <h1 class="title">CHEW<br>POP</h1>
-        <p data-l="ko">딱 1분, 사탕을 맞추고 콤보를 터뜨리세요. 전 세계 사람들과 이번 주 랭킹을 겨룹니다.</p>
-        <p data-l="en">You have one minute. Match candies, set off combos and climb this week's ranking with players around the world.</p>
-        <div class="row"><a class="btn" href="https://apps.apple.com/app/id6835144592"><span data-l="ko">App Store에서 받기</span><span data-l="en">Get it on the App Store</span></a><a class="btn line" href="/chupop/"><span data-l="ko">자세히 보기</span><span data-l="en">Learn more</span></a></div>
+        <div class="state"><i></i><b><span data-l="ko">60초 사탕 퍼즐</span><span data-l="en">60-second candy puzzle</span></b></div>
+        <h1 class="title">CHEW <br><span>POP</span></h1>
+        <p data-l="ko">유령 둘을 합치면 사탕판이 싹!</p>
+        <p data-l="en">Two ghosts. One sweet sweep!</p>
+        <div class="row"><a class="btn" href="https://apps.apple.com/app/id6835144592"><span data-l="ko">App Store에서 받기</span><span data-l="en">Get it on the App Store</span></a><a class="btn line" href="./chupop/"><span data-l="ko">자세히 보기</span><span data-l="en">Learn more</span></a></div>
       </div>
     </div>
     <div class="slide block">
-      <img class="art" src="/assets/home/hero_chublock.webp" alt="" width="1671" height="941" loading="lazy" />
+      <img class="art" src="./assets/home/hero_chublock.webp" alt="" width="1671" height="941" loading="lazy" />
       <div class="wrap">
         <div class="state"><i></i><b><span data-l="ko">서비스 중</span><span data-l="en">Out now</span></b><span><span data-l="ko">블록 퍼즐</span><span data-l="en">Block puzzle</span></span></div>
         <h2 class="title">ChuBlock<br>Splash</h2>
-        <p data-l="ko">블록을 놓아 한 줄을 채우면 과일즙이 튀고 젤리가 출렁입니다. 계속 지우면 다음 테마가 열립니다.</p>
-        <p data-l="en">Fill a line and watch fruit splash and jelly wobble. Keep clearing to reach the next theme.</p>
-        <div class="row"><a class="btn" href="https://apps.apple.com/app/id6839208271"><span data-l="ko">App Store에서 받기</span><span data-l="en">Get it on the App Store</span></a><a class="btn" href="https://play.google.com/store/apps/details?id=com.chublock.app">Google Play</a></div>
+        <p data-l="ko">가로세로 한 줄씩 지우다 보면 블록과 배경이 함께 바뀌어요.</p>
+        <p data-l="en">Clear rows and columns to see the blocks and background change together.</p>
+        <div class="row"><a class="btn" href="./chublock/"><span data-l="ko">자세히 보기</span><span data-l="en">Learn more</span></a></div>
       </div>
     </div>
     <div class="slide">
-      <img class="art" src="/assets/home/hero_chudoku.webp" alt="" width="941" height="560" loading="lazy" />
+      <img class="art" src="./assets/home/hero_chudoku.webp" alt="" width="941" height="560" loading="lazy" />
       <div class="wrap">
         <div class="state"><i></i><b><span data-l="ko">출시 예정</span><span data-l="en">Coming soon</span></b><span><span data-l="ko">논리 퍼즐</span><span data-l="en">Logic puzzle</span></span></div>
         <h2 class="title">CHU<br>DOKU</h2>
-        <p data-l="ko">유령이 사는 사탕 성에서 숨은 사탕을 찾아 꼬마 유령들에게 나눠 주세요.</p>
-        <p data-l="en">Find the hidden candies in a haunted castle and share them with every little ghost.</p>
-        <div class="row"><a class="btn" href="/chudoku/"><span data-l="ko">자세히 보기</span><span data-l="en">Learn more</span></a></div>
+        <p data-l="ko">가로, 세로, 색깔마다 사탕은 하나씩. 첫 사탕을 찾아보세요.</p>
+        <p data-l="en">One candy per row, column and color. Can you spot the first one?</p>
+        <div class="row"><a class="btn" href="./chudoku/"><span data-l="ko">자세히 보기</span><span data-l="en">Learn more</span></a></div>
       </div>
     </div>
     <div class="slide morn">
-      <img class="art" src="/assets/home/mornup.webp" alt="" width="1179" height="772" loading="lazy" />
+      <img class="art" src="./assets/home/mornup.webp" alt="" width="1179" height="772" loading="lazy" />
       <div class="wrap">
         <div class="state"><i></i><b><span data-l="ko">서비스 중</span><span data-l="en">Out now</span></b><span><span data-l="ko">미션 알람</span><span data-l="en">Mission alarm</span></span></div>
         <h2 class="title">MornUp</h2>
-        <p data-l="ko">미션을 끝내야 꺼지는 알람. 그래서 정말로 일어나게 됩니다.</p>
-        <p data-l="en">The alarm only stops when you finish the mission, so you actually get up.</p>
-        <div class="row"><a class="btn" href="https://apps.apple.com/app/id6842813325"><span data-l="ko">App Store에서 받기</span><span data-l="en">Get it on the App Store</span></a><a class="btn line" href="/mornup/"><span data-l="ko">자세히 보기</span><span data-l="en">Learn more</span></a></div>
+        <p data-l="ko">흔들고, 박자를 맞추고, 퍼즐을 풀어요. 내가 고른 미션을 마쳐야 알람이 꺼져요.</p>
+        <p data-l="en">Shake your phone, tap a beat or solve a puzzle. Finish your missions to stop the alarm.</p>
+        <div class="row"><a class="btn" href="https://apps.apple.com/app/id6842813325"><span data-l="ko">App Store에서 받기</span><span data-l="en">Get it on the App Store</span></a><a class="btn line" href="./mornup/"><span data-l="ko">자세히 보기</span><span data-l="en">Learn more</span></a></div>
       </div>
     </div>
   </div>
@@ -274,7 +279,7 @@
     <h2><span data-l="ko">게임</span><span data-l="en">Games</span></h2>
     <div class="grid">
       <article class="card">
-        <a class="pic" href="/chupop/"><img src="/assets/home/play-chupop.webp" alt="CHEW POP" width="1024" height="500" /></a>
+        <a class="pic chew-card" href="./chupop/"><img src="./chupop/art/logo.png" alt="CHEW POP"><img src="./chupop/art/g28.png" alt=""></a>
         <div class="txt">
           <h3>CHEW POP<small data-l="ko">츄팝</small></h3>
           <p data-l="ko">1분 한 판 사탕 매치 퍼즐. 특수 사탕을 섞고 피버 타임을 터뜨리세요.</p>
@@ -283,16 +288,16 @@
         </div>
       </article>
       <article class="card">
-        <a class="pic" href="/chublock/"><img src="/assets/home/play-chublock.webp" alt="ChuBlock Splash" width="1024" height="500" /></a>
+        <a class="pic" href="./chublock/"><img src="./assets/home/play-chublock.webp" alt="ChuBlock Splash" width="1024" height="500" /></a>
         <div class="txt">
           <h3>ChuBlock Splash<small data-l="ko">츄블럭 스플래시</small></h3>
-          <p data-l="ko">블록을 놓을 때마다 과일즙이 튀고 얼음이 부서지는 블록 퍼즐. 줄을 지우면 세상이 바뀝니다.</p>
-          <p data-l="en">A block puzzle where fruit splashes and ice shatters. Keep clearing lines and the world changes.</p>
+          <p data-l="ko">가로세로 한 줄씩 지우다 보면 블록과 배경이 함께 바뀌어요.</p>
+          <p data-l="en">Clear rows and columns to see the blocks and background change together.</p>
           <div class="row"><a class="chip" href="https://apps.apple.com/app/id6839208271">App Store</a><a class="chip" href="https://play.google.com/store/apps/details?id=com.chublock.app">Google Play</a></div>
         </div>
       </article>
       <article class="card">
-        <a class="pic" href="/chudoku/"><img src="/assets/home/play-chudoku.webp" alt="CHUDOKU" width="1024" height="500" /></a>
+        <a class="pic" href="./chudoku/"><img src="./assets/home/play-chudoku.webp" alt="CHUDOKU" width="1024" height="500" /></a>
         <div class="txt">
           <h3>CHUDOKU<small data-l="ko">츄도쿠</small></h3>
           <p data-l="ko">유령이 사는 사탕 성의 논리 퍼즐. 숨은 사탕을 찾아 꼬마 유령들에게 나눠 주세요.</p>
@@ -308,16 +313,16 @@
     <h2><span data-l="ko">앱</span><span data-l="en">Apps</span></h2>
     <div class="grid two">
       <article class="card">
-        <a class="pic morn" href="/mornup/" aria-label="MornUp"><img src="/assets/home/mornup.webp" alt="" loading="lazy" width="1179" height="772" /></a>
+        <a class="pic morn" href="./mornup/" aria-label="MornUp"><img src="./assets/home/mornup.webp" alt="" loading="lazy" width="1179" height="772" /></a>
         <div class="txt">
           <h3>MornUp<small data-l="ko">모른업</small></h3>
-          <p data-l="ko">미션을 끝내야 꺼지는 알람. 그래서 정말로 일어나게 됩니다.</p>
-          <p data-l="en">The alarm only stops when you finish the mission, so you actually get up.</p>
+          <p data-l="ko">흔들고, 박자를 맞추고, 퍼즐을 풀어요. 내가 고른 미션을 마쳐야 알람이 꺼져요.</p>
+          <p data-l="en">Shake your phone, tap a beat or solve a puzzle. Finish your missions to stop the alarm.</p>
           <div class="row"><a class="chip" href="https://apps.apple.com/app/id6842813325">App Store</a><span class="chip">Google Play · <span data-l="ko">출시 예정</span><span data-l="en">Coming soon</span></span></div>
         </div>
       </article>
       <article class="card">
-        <a class="pic shut" href="https://apps.apple.com/app/id6761991860" aria-label="ShutTimer"><img src="/assets/home/shuttimer.webp" alt="" loading="lazy" width="760" height="760" /></a>
+        <a class="pic shut" href="https://apps.apple.com/app/id6761991860" aria-label="ShutTimer"><img src="./assets/home/shuttimer.webp" alt="" loading="lazy" width="760" height="760" /></a>
         <div class="txt">
           <h3>ShutTimer</h3>
           <p data-l="ko">알람을 끄면 미리 정해 둔 루틴이 바로 시작되는 알람 타이머.</p>
@@ -331,15 +336,15 @@
   <section id="studio" class="studio">
     <h2><span data-l="ko">스튜디오 소개</span><span data-l="en">Studio</span></h2>
     <div class="studio-body">
-      <img class="studio-mark" src="/assets/atticlab-mark.png" alt="AtticLab" width="1000" height="236" loading="lazy" />
+      <img class="studio-mark" src="./assets/atticlab-mark.png" alt="AtticLab" width="1000" height="236" loading="lazy" />
       <p data-l="ko">한국의 독립 스튜디오 AtticLab입니다. 짧은 휴식에 즐기는 <strong>퍼즐 게임</strong>과 아침을 여는 <strong>알람 앱</strong>을 만듭니다.</p>
       <p data-l="en">We’re an independent studio in South Korea making <strong>puzzle games</strong> for short breaks and <strong>alarm apps</strong> to start your day.</p>
       <div class="products" aria-hidden="true">
-        <img src="/assets/app-chupop.png" alt="" loading="lazy" width="240" height="240" />
-        <img src="/assets/app-chublock.png" alt="" loading="lazy" width="240" height="240" />
-        <img src="/assets/app-chudoku.png" alt="" loading="lazy" width="240" height="240" />
-        <img src="/assets/app-mornup.png" alt="" loading="lazy" width="240" height="240" />
-        <img src="/assets/app-shuttimer.png" alt="" loading="lazy" width="240" height="240" />
+        <img src="./chupop/art/g15.png" alt="" loading="lazy" width="240" height="240" />
+        <img src="./assets/app-chublock.png" alt="" loading="lazy" width="240" height="240" />
+        <img src="./assets/app-chudoku.png" alt="" loading="lazy" width="240" height="240" />
+        <img src="./assets/app-mornup.png" alt="" loading="lazy" width="240" height="240" />
+        <img src="./assets/app-shuttimer.png" alt="" loading="lazy" width="240" height="240" />
       </div>
     </div>
   </section>
@@ -358,14 +363,14 @@
 <footer><div class="wrap">
   <span>© 2027 AtticLab</span>
   <span data-l="ko">개인정보처리방침:</span><span data-l="en">Privacy:</span>
-  <a href="/chupop/privacy/">CHEW POP</a> <a href="/chudoku/privacy/">CHUDOKU</a> <a href="/chublock/privacy/">ChuBlock</a> <a href="/mornup/privacy/">MornUp</a> <a href="/privacy/">ShutTimer</a>
+  <a href="https://atticlab.app/chupop/privacy/">CHEW POP</a> <a href="https://atticlab.app/chudoku/privacy/">CHUDOKU</a> <a href="https://atticlab.app/chublock/privacy/">ChuBlock</a> <a href="https://atticlab.app/mornup/privacy/">MornUp</a> <a href="https://atticlab.app/privacy/">ShutTimer</a>
 </div></footer>
 <script>
   document.querySelectorAll('[data-set]').forEach(function(b){b.onclick=function(){
     document.documentElement.lang=b.dataset.set;try{localStorage.setItem('al_lang',b.dataset.set)}catch(e){}}});
 </script>
 <script>
-  // 슬라이더: 밀기 = 브라우저 기본 스크롤 스냅 · 6초마다 다음 장 · 올려놓으면 쉼 · 직접 넘기면 자동 넘김 끝
+  // 슬라이더: 밀기 = 브라우저 기본 스크롤 스냅 · 첫 장 11초 · 이후 6초 · 올려놓으면 쉼 · 직접 넘기면 자동 넘김 끝
   // 끝없이 한 방향: [4번 사본][1][2][3][4][1번 사본] · 사본에 멈추면 같은 그림의 진짜 자리로 소리 없이 옮김
   (function(){
     var box=document.getElementById('slides'),hero=box.parentNode,dots=hero.querySelectorAll('.dot'),n=dots.length,rest=false,idle;
@@ -374,20 +379,64 @@
       c.querySelectorAll('img').forEach(function(m){m.loading='eager'});return c}
     var first=copy(box.children[0]),last=copy(box.children[n-1]);
     box.append(first);box.prepend(last);box.scrollLeft=box.clientWidth;
+    requestAnimationFrame(function(){if(box.scrollLeft===0)box.scrollLeft=box.clientWidth});
     function at(){return Math.round(box.scrollLeft/box.clientWidth)}
     function home(){var k=at(),w=box.clientWidth;if(k<1)box.scrollLeft+=n*w;else if(k>n)box.scrollLeft-=n*w}
     function go(i){box.scrollTo({left:i*box.clientWidth,behavior:still?'auto':'smooth'})}
     function step(d){home();go(at()+d)}
     box.addEventListener('scroll',function(){var k=(at()-1+n)%n;dots.forEach(function(d,i){d.setAttribute('aria-current',i===k)});
       clearTimeout(idle);idle=setTimeout(home,150)},{passive:true});
-    var timer=still?0:setInterval(function(){if(!rest&&!document.hidden)step(1)},6000);
-    function stop(){clearInterval(timer)}
+    var timer;
+    function schedule(index){
+      timer=setTimeout(function(){
+        if(rest||document.hidden){schedule(index);return}
+        step(1);
+        schedule(index%n+1);
+      },index===1?11000:6000)
+    }
+    function stop(){clearTimeout(timer)}
+    if(!still)schedule(1);
+    box.querySelector('.chew:not([inert]) .loop-toggle').addEventListener('click',stop);
     dots.forEach(function(d,i){d.onclick=function(){stop();home();go(i+1)}});
     hero.querySelectorAll('.arrow').forEach(function(b){b.onclick=function(){stop();step(Number(b.dataset.step))}});
     box.addEventListener('pointerdown',stop);box.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stop()},{passive:true});
     hero.addEventListener('mouseenter',function(){rest=true});hero.addEventListener('mouseleave',function(){rest=false});
     hero.addEventListener('focusin',function(){rest=true});hero.addEventListener('focusout',function(){rest=false});
   })();
+</script>
+<script>
+(() => {
+  const phone = document.querySelector('.chew:not([inert]) .chew-phone');
+  const clip = phone.querySelector('video');
+  const toggle = phone.querySelector('button');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let enabled = !motion.matches;
+  let visible = false;
+  function sync() {
+    const play = enabled && visible && !document.hidden && !document.querySelector('dialog[open]');
+    clip.autoplay = play;
+    if (play) clip.play().catch(() => { /* User can start playback manually. */ });
+    else clip.pause();
+  }
+  clip.addEventListener('playing', () => toggle.classList.add('playing'));
+  clip.addEventListener('pause', () => toggle.classList.remove('playing'));
+  toggle.onclick = () => { enabled = clip.paused; sync(); };
+  motion.addEventListener('change', () => { enabled = !motion.matches; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  document.querySelectorAll('dialog').forEach(dialog => {
+    new MutationObserver(sync).observe(dialog, { attributes:true, attributeFilter:['open'] });
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.25;
+    sync();
+  }, { threshold:0.25 }).observe(clip);
+})();
+</script>
+<script>
+const internalLinks=document.querySelectorAll('a[href="./chupop/"],a[href="./chublock/"],a[href="./chudoku/"],a[href="./mornup/"]')
+function syncLanguageLinks(){internalLinks.forEach(a=>a.search="?lang="+document.documentElement.lang)}
+new MutationObserver(syncLanguageLinks).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+syncLanguageLinks()
 </script>
 <script src="/assets/hit.js" defer></script>
 </body>
